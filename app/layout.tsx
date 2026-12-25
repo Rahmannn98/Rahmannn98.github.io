@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google"; 
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], weight: ["200", "400", "500"] });
+const getai = localFont({
+  src: "./fonts/DTGetaiGroteskDisplay-Black.ttf",
+  weight: "900",
+  style: "normal",
+  variable: "--font-getai",
+  display: "swap",
+});
 
-// Kita kunci Playfair Display di sini
-const playfair = Playfair_Display({ 
-  subsets: ["latin"], 
-  variable: "--font-playfair",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700"],
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-600-italic.woff2", weight: "600", style: "italic" },
+  ],
+  variable: "--font-poppins",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Saifulloh Rahman | Portfolio",
-  description: "Crafting user-centered digital experiences",
+  description: "Product Design Portfolio 2027 — Saifulloh Rahman",
 };
 
 export default function RootLayout({
@@ -23,9 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      {/* Memasukkan variabel playfair ke dalam body */}
-      <body className={`${inter.className} ${playfair.variable} bg-[#0A0A0A] text-gray-100 antialiased`}>
+    <html lang="en" className={`${getai.variable} ${poppins.variable}`}>
+      <body className="bg-[#0e0e0e] font-sans text-white antialiased">
         {children}
       </body>
     </html>

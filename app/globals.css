@@ -1,6 +1,853 @@
 @import "tailwindcss";
 
-@theme {
-  /* Memaksa font-serif menggunakan Playfair */
-  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-getai), "DT Getai Grotesk Display", ui-sans-serif, sans-serif;
+  --color-mint: #00f2a3;
+  --color-ink: #0e0e0e;
 }
+
+html {
+  background: #0e0e0e;
+}
+
+/* ---------------------------------------------------------------- */
+/* Home hero — geometry is taken from uploads/Home.svg (1440 x 1024) */
+/* ---------------------------------------------------------------- */
+
+.home {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  width: 100%;
+  height: min(100svh, 71.111vw);
+  overflow: hidden;
+  background: #0e0e0e;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Seam into About — both sections share #0e0e0e; this fade only
+   softens the home circuit artwork and the ghost outline so there is
+   no visible cut between the hero and the About section. */
+.home::after {
+  display: none; /* curtain edge: hard bottom edge, no seam fade */
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 22%;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 14, 0) 0%,
+    rgba(14, 14, 14, 0.55) 55%,
+    #0e0e0e 100%
+  );
+  pointer-events: none;
+}
+
+/* Corner circuit artwork */
+.home__grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100%;
+  transform: translateX(-50%);
+  background: url("/home-grid.webp") top center / 100% auto no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* "Portfolio" + "2027" composition */
+.home__mark {
+  --title-size: 13.534vw;
+  position: absolute;
+  top: 47.63%;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  margin-left: 1.248vw;
+  font-family: var(--font-getai), "DT Getai Grotesk Display", ui-sans-serif, sans-serif;
+  font-size: var(--title-size);
+  transform: translate(-50%, -50.6%);
+}
+
+.home__title {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.shutter-text {
+  display: inline-block;
+}
+
+.shutter-text__char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-inline: 0.1vw;
+  vertical-align: top;
+}
+
+.shutter-text__base {
+  display: inline-block;
+}
+
+.shutter-text__band {
+  position: absolute;
+  inset: 0;
+  color: #07bc7f;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.morphing-text {
+  display: inline-block;
+}
+
+.morphing-text__caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: #00f2a3;
+  animation: morphing-caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes morphing-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.morphing-text__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.home__year {
+  position: absolute;
+  right: 0;
+  bottom: 67%;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: min(40px, 2.778vw);
+  line-height: 1;
+  letter-spacing: 0;
+  color: #00f2a3;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Pill navigation                                                   */
+/* ---------------------------------------------------------------- */
+
+.home-nav {
+  position: fixed;
+  top: max(clamp(20px, 5.31vw, 88px), calc(env(safe-area-inset-top, 0px) + 12px));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+.home-nav__pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 56px;
+  padding: 12px 24px;
+  overflow: hidden;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  background: rgba(14, 14, 14, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  will-change: width;
+  min-width: 3rem;
+}
+
+.home-nav__pill.is-collapsed {
+  height: 3rem;
+  padding: 0;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.home-nav__items {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  width: min(403px, calc(100vw - 56px));
+}
+
+.home-nav__pill.is-collapsed .home-nav__items {
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  .home-nav__items {
+    width: min(300px, calc(100vw - 96px));
+  }
+}
+
+.home-nav__link {
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.home-nav__link:hover,
+.home-nav__link:focus-visible {
+  opacity: 0.65;
+  outline: none;
+}
+
+.home-nav__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-nav__collapsed-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Responsive                                                        */
+/* ---------------------------------------------------------------- */
+
+
+@media (max-width: 1023px) {
+  .home {
+    height: 100svh;
+  }
+
+  .about {
+    margin-top: calc(-1 * 100svh);
+  }
+
+  .curtain-spacer {
+    height: 100svh !important;
+  }
+
+  .about {
+    margin-top: calc(-1 * 100svh) !important;
+  }
+
+  .home__mark {
+    --title-size: 15.6vw;
+    margin-left: 0.9vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .home__mark {
+    --title-size: 19.2vw;
+    top: 46%;
+    margin-left: -0.45vw;
+  }
+
+  .home__grid {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* About — reference: uploads/Landing Page.svg top section         */
+/* (1440 x 1100 frame). Geometry is expressed in cqw of .about__stage
+   so the background, portrait and copy always scale together.       */
+/* ---------------------------------------------------------------- */
+
+.about {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: calc(-1 * min(100svh, 71.111vw));
+  background: #0e0e0e;
+  overflow: hidden;
+}
+
+/* Scroll room after About so its sticky range spans the hero lift:
+   without it the document ends as soon as About appears. */
+.curtain-spacer {
+  height: min(100svh, 71.111vw);
+}
+
+/* Top seam from the hero: a short fade from the shared background
+   colour so the circuit artwork dissolves into the About backdrop. */
+.about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 10cqw;
+  background: linear-gradient(
+    to bottom,
+    #0e0e0e 0%,
+    rgba(14, 14, 14, 0.65) 45%,
+    rgba(14, 14, 14, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.about__stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1440 / 1100;
+  overflow: hidden;
+  background: #0e0e0e;
+}
+
+/* Background glow layer + thin grid (adapted from the reference
+   footer's "bg-grid": fine lines, masked to fade at the edges). */
+.about__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, black 45%, transparent 100%);
+  mask-image: radial-gradient(120% 90% at 50% 40%, black 45%, transparent 100%);
+}
+
+.about__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      58cqw 58cqw at 0% 0%,
+      rgba(5, 196, 130, 0.26) 0%,
+      rgba(5, 196, 130, 0.24) 7%,
+      rgba(5, 196, 130, 0.15) 22%,
+      rgba(5, 196, 130, 0.09) 38%,
+      rgba(5, 196, 130, 0.016) 58%,
+      rgba(5, 196, 130, 0) 66%
+    ),
+    radial-gradient(
+      74cqw 82cqw at 0% 0%,
+      rgba(14, 14, 14, 0) 37%,
+      rgba(14, 14, 14, 0.78) 56%,
+      #0e0e0e 76%
+    );
+}
+
+/* Section header (new design): empty space on top, then the centred
+   "About Me" title + subtitle. Measured from the design reference. */
+.about__header {
+  position: absolute;
+  top: calc(120px + 8.195cqw);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.about__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 5.9cqw;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.about__title-accent {
+  color: #00f2a3;
+}
+
+.about__subtitle {
+  margin: 0.9cqw 0 0;
+  font-weight: 600;
+  font-size: 2.3cqw;
+  line-height: 1.2;
+  color: #b8b8b8;
+}
+
+.about__portrait {
+  position: absolute;
+  top: 45%;
+  left: calc(18.5% - 42px);
+  z-index: 1;
+  width: 25.5%;
+  aspect-ratio: 87 / 97;
+  border-radius: 1.11cqw;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a1a1a;
+}
+
+.about__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Position the square-ish Rahman.JPG crop inside the portrait frame:
+   the head sits in the upper-middle of the source photo. */
+.about__portrait img:first-child {
+  object-position: 50% 58%;
+}
+
+.about__portrait-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(0, 0, 0, 0.16) 20%,
+    rgba(0, 0, 0, 0) 46%
+  );
+}
+
+/* Spotlight hover (adapted from the 21st "Spotlight Card" reference):
+   a soft green glow follows the cursor inside the card, and a green
+   edge highlight lights the top border — accent colour only.
+   --spot-x/--spot-y are set from React onMouseMove. */
+.about__portrait-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      55% 45% at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgba(7, 188, 127, 0.38) 0%,
+      rgba(7, 188, 127, 0.14) 42%,
+      rgba(7, 188, 127, 0) 72%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(7, 188, 127, 0.85),
+    inset 0 0 0 1px rgba(7, 188, 127, 0.35),
+    inset 0 -18px 28px -18px rgba(7, 188, 127, 0.35);
+}
+
+.about__portrait:hover .about__portrait-spot,
+.about__portrait:focus-within .about__portrait-spot {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home {
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__portrait-spot {
+    transition: none;
+  }
+}
+
+.text-morph {
+  display: inline-flex;
+  vertical-align: baseline;
+}
+
+.text-morph .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.about__portrait-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.54cqw;
+  padding: 2.4cqw 0.94cqw 1.04cqw;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.42) 0%,
+    rgba(10, 10, 10, 0.22) 55%,
+    rgba(10, 10, 10, 0) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to top, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 62%, transparent 100%);
+}
+
+.about__portrait-contact {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  padding: 0.58cqw 0.72cqw 0.58cqw 1.15cqw;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.92cqw;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+
+/* Resting: black pill, white text, plain right arrow always visible.
+   Hover/focus: pill inverts to white with black text, and the arrow
+   smoothly rotates to up-right (↗) inside a black circle that
+   scales/fades in behind it. Size and padding never change, so the
+   pill stays perfectly still — only the colours morph. */
+.about__portrait-contact:hover,
+.about__portrait-contact:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.about__portrait-contact-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.72cqw;
+  height: 1.72cqw;
+  border-radius: 50%;
+  flex: none;
+  transition: background-color 0.45s ease;
+}
+
+.about__portrait-contact-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity 0.45s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about__portrait-contact-arrow svg {
+  position: relative;
+  width: 0.95cqw;
+  height: 0.95cqw;
+  flex: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about__portrait-contact:hover .about__portrait-contact-arrow::before,
+.about__portrait-contact:focus-visible .about__portrait-contact-arrow::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.about__portrait-contact:hover .about__portrait-contact-arrow svg,
+.about__portrait-contact:focus-visible .about__portrait-contact-arrow svg {
+  transform: rotate(-45deg);
+  color: #fff;
+}
+
+.about__portrait-contact:focus-visible {
+  outline: 2px solid #07bc7f;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__portrait-contact,
+  .about__portrait-contact-arrow,
+  .about__portrait-contact-arrow::before,
+  .about__portrait-contact-arrow svg {
+    transition: none;
+  }
+}
+
+.about__content {
+  position: absolute;
+  top: 43.8%;
+  left: 44%;
+  z-index: 1;
+  width: 49.7%;
+}
+
+
+.about__heading {
+  margin: 0 0 1.597cqw;
+  font-family: var(--font-sans);
+  font-size: 2.1cqw;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+  color: #e3e3e3;
+}
+
+.about__heading-accent {
+  color: #07bc7f;
+}
+
+.about__text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.35cqw;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #e7e7e7;
+}
+
+.about__text + .about__text {
+  margin-top: 2.8cqw;
+}
+
+.about__text strong {
+  font-weight: 600;
+  color: #f2f2f2;
+}
+
+.about__text .about__em {
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tools marquee — ported from 21st.dev @grootstudio/logo-marquee.
+   Pattern: the logo list is rendered twice inside a max-width track,
+   the track translates linearly to -(half the track), loops forever,
+   edges fade with a linear mask. The strip is not hoverable:
+   pointer events are disabled and hovering changes nothing.
+   Adapted here: no invert filter (icons stay coloured), the tile
+   size follows the existing about__tool size, and prefers-reduced-
+   motion stops the loop. */
+/* ------------------------------------------------------------------ */
+.about__tools {
+  margin-top: 2.153cqw;
+  margin-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.about__tools-marquee {
+  pointer-events: none;
+  overflow: hidden;
+  padding: 0.4cqw 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.about__tools-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.917cqw; /* ~42px at the 1440 frame, like the reference */
+  animation: about-tools-marquee 48s linear infinite;
+}
+
+.about__tools-list {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2.917cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__tool {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.069cqw;
+  height: 5.069cqw;
+}
+
+.about__tool img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 22%;
+}
+
+@keyframes about-tools-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__tools-track {
+    animation-duration: 90s;
+  }
+}
+
+
+@media (max-width: 1023px) {
+  .about__header {
+    position: static;
+    text-align: center;
+    pointer-events: auto;
+  }
+
+  .about__title {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+
+  .about__subtitle {
+    margin-top: 0.4rem;
+    font-size: clamp(1rem, 4vw, 1.3rem);
+  }
+
+  .about__stage {
+    container-type: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    aspect-ratio: auto;
+    padding: calc(104px + env(safe-area-inset-top, 0px)) calc(22px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(22px + env(safe-area-inset-left, 0px));
+    background-color: #0e0e0e;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      radial-gradient(
+        110% 60% at 0% 0%,
+        rgba(7, 188, 127, 0.22) 0%,
+        rgba(7, 188, 127, 0.06) 40%,
+        rgba(14, 14, 14, 0) 68%
+      );
+    background-size: 64px 64px, 64px 64px, auto;
+    background-repeat: repeat, repeat, no-repeat;
+  }
+
+    .about__portrait {
+    position: relative;
+    width: min(78vw, 320px);
+    border-radius: 16px;
+  }
+
+    .about__portrait-bar {
+    padding: 18px 10px 10px;
+    gap: 8px;
+  }
+
+          .about__portrait-contact {
+    padding: 7px 8px 7px 15px;
+    gap: 6px;
+    font-size: 0.88rem;
+  }
+
+  .about__portrait-contact-arrow {
+    width: 24px;
+    height: 24px;
+  }
+
+  .about__portrait-contact-arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .about__content {
+    position: static;
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .about__heading {
+    margin: 0 0 1.1rem;
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .about__text {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #dcdcdc;
+  }
+
+  .about__text + .about__text {
+    margin-top: 1rem;
+  }
+
+  .about__tools {
+    margin-top: 1.8rem;
+    margin-left: 0;
+  }
+
+  .about__tools-track {
+    gap: clamp(20px, 5vw, 32px);
+    animation-duration: 36s;
+  }
+
+  .about__tools-list {
+    gap: clamp(20px, 5vw, 32px);
+  }
+
+  .about__tool {
+    width: clamp(42px, 7vw, 60px);
+    height: clamp(42px, 7vw, 60px);
+  }
+}
+
