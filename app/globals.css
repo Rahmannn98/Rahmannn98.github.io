@@ -199,7 +199,7 @@ html {
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  width: min(403px, calc(100vw - 56px));
+  width: min(520px, calc(100vw - 56px));
 }
 
 .home-nav__pill.is-collapsed .home-nav__items {
@@ -207,8 +207,16 @@ html {
 }
 
 @media (max-width: 639px) {
+  .home-nav__pill {
+    padding-right: 16px;
+    padding-left: 16px;
+    font-size: clamp(13px, 4.2vw, 15px);
+  }
+
   .home-nav__items {
-    width: min(300px, calc(100vw - 96px));
+    width: auto;
+    justify-content: center;
+    gap: clamp(10px, 3.4vw, 16px);
   }
 }
 

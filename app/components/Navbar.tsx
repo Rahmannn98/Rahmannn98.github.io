@@ -11,6 +11,7 @@ import { Menu } from "lucide-react";
 
 const navigationItems = [
   { label: "Home", href: "#home", isActive: true },
+  { label: "About Me", href: "#about", isActive: false },
   { label: "Projects", href: "#projects", isActive: false },
   { label: "Album", href: "#album", isActive: false },
   { label: "Contact", href: "#contact", isActive: false },
