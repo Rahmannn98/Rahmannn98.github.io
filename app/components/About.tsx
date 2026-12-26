@@ -1,5 +1,4 @@
 import Image from "next/image";
-import PortraitSpotlight from "./PortraitSpotlight";
 import TextMorph from "./TextMorph";
 
 const tools = [
@@ -26,16 +25,17 @@ export default function About() {
           <p className="about__subtitle">A Story and Journey</p>
         </div>
 
-        <PortraitSpotlight>
+        <div className="about__portrait">
           <Image
             src="/Rahman.JPG"
             alt="Saifulloh Rahman with his arms crossed in an office with plants behind him"
             width={4160}
             height={6240}
             sizes="(max-width: 1023px) 320px, 20vw"
+            loading="eager"
           />
           <div className="about__portrait-fade" aria-hidden="true" />
-          <div className="about__portrait-spot" aria-hidden="true" />
+          <div className="about__portrait-blur" aria-hidden="true" />
           <div className="about__portrait-bar">
             <a className="about__portrait-contact" href="#contact">
               <span className="about__portrait-contact-label">Get in touch</span>
@@ -44,7 +44,7 @@ export default function About() {
               </span>
             </a>
           </div>
-        </PortraitSpotlight>
+        </div>
 
 
         <div className="about__content">

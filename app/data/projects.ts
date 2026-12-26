@@ -97,7 +97,6 @@ export const projects: Project[] = [
       { src: "/mockup_floratory_1.png", alt: "Floratory plant parameter matching on iPhone", width: 339, height: 612 },
       { src: "/mockup_floratory_2.png", alt: "Floratory Akee plant detail with environment matching score on iPhone", width: 342, height: 630 },
       { src: "/mockup_floratory_3.png", alt: "Floratory plant recommendations list on iPhone", width: 330, height: 585 },
-      { src: "/mockup_floratory_wide.png", alt: "Two Floratory screens: plant parameters and the Akee plant detail.", width: 1200, height: 900 },
     ],
     overview:
       "Floratory matches plants to the user's actual home environment — temperature, rainfall, soil pH, sunlight, and altitude — and scores every recommendation so a casual gardener can see why a plant fits before planting it.",
@@ -153,7 +152,8 @@ export const projects: Project[] = [
       { src: "/prevare2.png", alt: "Prevrare Scenes grid on iPhone", width: 375, height: 732 },
     ],
     gallery: [
-      { src: "/mockup_prevrare.png", alt: "Prevrare visualising a scene in the real-world camera next to a saved scenes grid on iPhone", width: 1200, height: 900 },
+      { src: "/prevare1.png", alt: "Prevrare AR camera view on iPhone", width: 375, height: 756 },
+      { src: "/prevare2.png", alt: "Prevrare Scenes grid on iPhone", width: 375, height: 732 },
     ],
     overview:
       "Prevrare lets anyone pre-visualise a film scene or VFX idea directly in the real-world camera: move the phone to track the space, place the idea, and save it as a scene — no 3D software skills required.",
@@ -209,7 +209,8 @@ export const projects: Project[] = [
       { src: "/luma2.png", alt: "Luma outfit picks on iPhone", width: 513, height: 783 },
     ],
     gallery: [
-      { src: "/mockup_luma.png", alt: "Luma colour type result and outfit picks on iPhone", width: 1200, height: 900 },
+      { src: "/luma1.png", alt: "Luma colour type result on iPhone", width: 510, height: 756 },
+      { src: "/luma2.png", alt: "Luma outfit picks on iPhone", width: 513, height: 783 },
     ],
     overview:
       "Luma identifies the user's personal colour type (for example Deep Winter) and turns it into practical fashion guidance: curated fashion ideas and outfit picks for casual, smart casual, and formal looks.",

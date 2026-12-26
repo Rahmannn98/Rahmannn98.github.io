@@ -173,7 +173,7 @@ html {
   height: 56px;
   padding: 12px 24px;
   overflow: hidden;
-  border: 1px solid #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 999px;
   background: rgba(14, 14, 14, 0.72);
   -webkit-backdrop-filter: blur(10px);
@@ -420,10 +420,10 @@ html {
 .about__portrait {
   position: absolute;
   top: 45%;
-  left: calc(18.5% - 42px);
+  left: calc(21.5% - 42px);
   z-index: 1;
-  width: 25.5%;
-  aspect-ratio: 87 / 97;
+  width: 22.5%;
+  aspect-ratio: 4 / 5;
   border-radius: 1.11cqw;
   overflow: hidden;
   isolation: isolate;
@@ -454,44 +454,9 @@ html {
   );
 }
 
-/* Spotlight hover (adapted from the 21st "Spotlight Card" reference):
-   a soft green glow follows the cursor inside the card, and a green
-   edge highlight lights the top border — accent colour only.
-   --spot-x/--spot-y are set from React onMouseMove. */
-.about__portrait-spot {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      55% 45% at var(--spot-x, 50%) var(--spot-y, 0%),
-      rgba(7, 188, 127, 0.38) 0%,
-      rgba(7, 188, 127, 0.14) 42%,
-      rgba(7, 188, 127, 0) 72%
-    );
-  box-shadow:
-    inset 0 1px 0 rgba(7, 188, 127, 0.85),
-    inset 0 0 0 1px rgba(7, 188, 127, 0.35),
-    inset 0 -18px 28px -18px rgba(7, 188, 127, 0.35);
-}
-
-.about__portrait:hover .about__portrait-spot,
-.about__portrait:focus-within .about__portrait-spot {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home {
     will-change: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about__portrait-spot {
-    transition: none;
   }
 }
 
@@ -512,27 +477,37 @@ html {
   border: 0;
 }
 
-.about__portrait-bar {
+.about__portrait-blur {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 1;
+  height: 36%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.28) 0%,
+    rgba(10, 10, 10, 0.12) 48%,
+    rgba(10, 10, 10, 0) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  mask-image: linear-gradient(to top, #000 42%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 42%, transparent 100%);
+}
+
+.about__portrait-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
   gap: 0.54cqw;
-  padding: 2.4cqw 0.94cqw 1.04cqw;
-  background: linear-gradient(
-    to top,
-    rgba(10, 10, 10, 0.42) 0%,
-    rgba(10, 10, 10, 0.22) 55%,
-    rgba(10, 10, 10, 0) 100%
-  );
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  mask-image: linear-gradient(to top, #000 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, #000 62%, transparent 100%);
+  padding: 1.2cqw 0.94cqw 1.04cqw;
 }
 
 .about__portrait-contact {
@@ -876,7 +851,7 @@ html {
   scroll-margin-top: 96px;
   position: relative;
   z-index: 1;
-  overflow: hidden;
+  overflow: clip;
   background:
     linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px),
@@ -917,15 +892,26 @@ html {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 2.2vw, 36px);
-  width: min(1180px, 100%);
+  gap: clamp(32px, 5vh, 64px);
+  width: min(1057px, 100%);
   margin: 0 auto;
+  padding-bottom: clamp(48px, 10vh, 120px);
+}
+
+.project-stack__item {
+  position: sticky;
+  will-change: transform;
+}
+
+.project-stack__motion {
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .project-card {
   display: grid;
-  grid-template-columns: 1.58fr .92fr;
-  gap: clamp(16px, 1.8vw, 32px);
+  grid-template-columns: 1.56fr 1fr;
+  gap: 22px;
   position: relative;
   z-index: 1;
 }
@@ -935,11 +921,11 @@ html {
 .project-card__info {
   display: flex;
   flex-direction: column;
-  padding: clamp(32px, 3.6vw, 60px) clamp(36px, 4vw, 68px);
-  min-height: 100%;
+  padding: 32px 36px 28px;
+  min-height: 305px;
   border: 1px dashed rgba(255,255,255,.22);
   border-radius: 18px;
-  background: #0e0e0e;
+  background: #0c0c0c;
 }
 .project-card__name {
   display: flex; align-items: center; gap: .45em;
@@ -980,25 +966,26 @@ html {
   display: inline-flex; align-items: center; justify-content: center;
   gap: .55em;
   flex: none;
-  padding: .68em .8em .68em 1.3em;
-  border: 0;
+  padding: .52em .62em .52em 1.2em;
+  border: 1px solid rgba(255,255,255,.35);
   border-radius: 999px;
-  background: #000;
+  background: rgba(255,255,255,.03);
   color: #fff; text-decoration: none; white-space: nowrap;
-  font-family: var(--font-poppins), sans-serif; font-size: 1rem; font-weight: 500; line-height: 1.15;
+  font-family: var(--font-poppins), sans-serif; font-size: .95rem; font-weight: 500; line-height: 1.15;
   letter-spacing: .01em;
   cursor: pointer;
-  transition: background-color .45s ease, color .45s ease;
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease;
 }
-.project-card__cta:hover, .project-card__cta:focus-visible { background: #fff; color: #000; }
+.project-card__cta:hover, .project-card__cta:focus-visible { background: #fff; color: #000; border-color: #fff; }
 .project-card__cta-label { display: inline-block; }
 .project-card__cta-arrow {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 1.8em; height: 1.8em;
+  width: 1.85em; height: 1.85em;
+  border: 1px solid rgba(255,255,255,.3);
   border-radius: 50%;
   flex: none;
-  transition: background-color .45s ease;
+  transition: background-color .45s ease, border-color .45s ease;
 }
 .project-card__cta-arrow::before {
   content: "";
@@ -1037,30 +1024,31 @@ html {
 .project-card__media {
   position: relative;
   display: flex; align-items: flex-end; justify-content: center;
-  padding: clamp(52px, 4vw, 68px) clamp(10px, 1vw, 16px) 0;
+  padding: 48px 16px 0;
   border: 1px dashed rgba(255,255,255,.22);
   border-radius: 18px;
-  background: #0e0e0e;
+  background: #0c0c0c;
   overflow: hidden;
-  min-height: clamp(320px, 25vw, 400px);
+  height: 305px;
+  min-height: 305px;
 }
 .project-card__ghost {
-  position: absolute; top: -0.24em; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
   font-family: var(--font-getai), sans-serif;
   font-weight: 900;
-  font-size: clamp(4.6rem, 8.4vw, 8.6rem);
+  font-size: clamp(3.8rem, 5.2vw, 5.2rem);
   letter-spacing: .01em;
   line-height: 1; white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,.20);
+  -webkit-text-stroke: 1px rgba(255,255,255,.24);
   pointer-events: none; user-select: none;
 }
 .project-card__images {
   position: relative; z-index: 1;
-  display: flex; align-items: flex-end; justify-content: center; gap: 14px;
+  display: flex; align-items: flex-end; justify-content: center; gap: 10px;
   width: 100%;
   min-width: 0;
-  margin-top: -26px;
+  margin-top: 0;
 }
 .project-card__img {
   display: block; height: auto; max-width: 100%;
@@ -1081,31 +1069,83 @@ html {
   object-fit: contain;
 }
 
-/* Centre phone of three is prominent; side phones sit lower (reference). */
+/* GeoWise: single MacBook mockup resting close to the bottom border. */
+.project-card__media--geowise {
+  padding: 46px 16px 10px;
+}
+.project-card__media--geowise .project-card__ghost {
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  font-size: clamp(4.2rem, 5.8vw, 5.6rem);
+}
+
+/* Floratory: 3 iPhones, centre elevated/larger, side phones tucked lower
+   and slightly closer together, flush against the bottom edge. */
+.project-card__media--floratory .project-card__ghost {
+  top: 6px;
+  font-size: clamp(3.4rem, 4.4vw, 4.2rem);
+}
 .project-card__images:has(> :nth-child(3)) {
-  gap: 2px;
-  transform: translateY(14px) scale(1.07);
+  gap: 0;
+  transform: translateY(6px) scale(1.02);
   transform-origin: 50% 100%;
 }
 .project-card__images:has(> :nth-child(3)) > :nth-child(1) {
-  transform: translateY(17px) scale(.95);
-  margin-right: -26px;
+  position: relative;
+  z-index: 1;
+  transform: translateY(14px) scale(.92);
+  margin-right: -18px;
+}
+.project-card__images:has(> :nth-child(3)) > :nth-child(2) {
+  position: relative;
+  z-index: 2;
 }
 .project-card__images:has(> :nth-child(3)) > :nth-child(3) {
-  transform: translateY(17px) scale(.95);
-  margin-left: -10px;
+  position: relative;
+  z-index: 1;
+  transform: translateY(14px) scale(.92);
+  margin-left: -12px;
+}
+
+/* Prevrare: 2 tall iPhones side-by-side close together, bottom softly clipped. */
+.project-card__media--prevrare .project-card__ghost {
+  top: 4px;
+  font-size: clamp(3.8rem, 4.9vw, 4.7rem);
+}
+.project-card__media--prevrare .project-card__images {
+  gap: 6px;
+  width: 78%;
+  transform: translateY(12%);
+}
+
+/* Luma: 2 prominent iPhones close together, overflowing slightly at bottom. */
+.project-card__media--luma .project-card__ghost {
+  top: 2px;
+  font-size: clamp(4.2rem, 5.8vw, 5.6rem);
+}
+.project-card__media--luma .project-card__images {
+  gap: 4px;
+  width: 90%;
+  transform: translateY(16%);
 }
 
 @media (max-width: 900px) {
   .project-card { grid-template-columns: 1fr; }
   .project-card__media {
     min-height: 280px;
-    padding: clamp(56px, 15vw, 84px) 18px 22px;
+    padding: clamp(54px, 14vw, 78px) 16px 0;
   }
-  .project-card__ghost { font-size: clamp(3.4rem, 17vw, 5.4rem); }
-  .project-card__images:has(> :nth-child(3)) { transform: translateY(12px) scale(1.05); transform-origin: 50% 100%; gap: 2px; }
-  .project-card__images:has(> :nth-child(3)) > :nth-child(1) { margin-right: -18px; }
-  .project-card__images:has(> :nth-child(3)) > :nth-child(3) { margin-left: -8px; }
+  .project-card__media--geowise {
+    padding-bottom: 14px;
+  }
+  .project-card__ghost { font-size: clamp(3.4rem, 15vw, 5.2rem); }
+  .project-card__media--floratory .project-card__ghost { font-size: clamp(2.8rem, 12.5vw, 4.4rem); }
+  .project-card__media--prevrare .project-card__images { width: 88%; }
+  .project-card__media--luma .project-card__images { width: 98%; transform: translateY(10%); }
+  .project-card__images:has(> :nth-child(3)) { transform: translateY(8px) scale(1.03); transform-origin: 50% 100%; gap: 0; }
+  .project-card__images:has(> :nth-child(3)) > :nth-child(1) { margin-right: -14px; }
+  .project-card__images:has(> :nth-child(3)) > :nth-child(3) { margin-left: -10px; }
 }
 /* Motion: slow gentle drift (respects the owner's reduced-motion setting
    by slowing 3x instead of stopping, consistent with prior work). */

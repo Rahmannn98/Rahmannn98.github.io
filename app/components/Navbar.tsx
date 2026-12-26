@@ -140,7 +140,10 @@ export default function Navbar() {
         </motion.div>
 
         <div className="home-nav__collapsed-icon" aria-hidden="true">
-          <motion.div variants={collapsedIconVariants}>
+          <motion.div
+            variants={collapsedIconVariants}
+            animate={isExpanded ? "expanded" : "collapsed"}
+          >
             <Menu size={22} strokeWidth={1.75} />
           </motion.div>
         </div>

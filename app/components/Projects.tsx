@@ -1,8 +1,19 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useScroll } from "framer-motion";
 import { projects } from "../data/projects";
+import StackingProjectCard from "./StackingProjectCard";
 
 export default function Projects() {
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start start", "end end"],
+  });
+
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="projects__head">
@@ -12,9 +23,15 @@ export default function Projects() {
         <p className="projects__subtitle">A showcase of projects I&apos;m proud of.</p>
       </div>
 
-      <div className="projects__list">
-        {projects.map((project) => (
-          <article key={project.slug} className="project-card">
+      <div ref={listRef} className="projects__list">
+        {projects.map((project, index) => (
+          <StackingProjectCard
+            key={project.slug}
+            index={index}
+            total={projects.length}
+            progress={scrollYProgress}
+          >
+            <article className="project-card">
             <div className="project-card__info">
               <h3 className="project-card__name">
                 <Image
@@ -52,7 +69,7 @@ export default function Projects() {
               </div>
             </div>
 
-            <div className="project-card__media">
+            <div className={`project-card__media project-card__media--${project.slug}`}>
               <span className="project-card__ghost" aria-hidden="true">{project.name}</span>
               <div className="project-card__images">
                 {project.cardImages.map((img) => (
@@ -64,11 +81,13 @@ export default function Projects() {
                     height={img.height}
                     sizes="(max-width: 1023px) 100vw, 40vw"
                     className="project-card__img"
+                    loading={index === 0 ? "eager" : undefined}
                   />
                 ))}
               </div>
             </div>
-          </article>
+            </article>
+          </StackingProjectCard>
         ))}
       </div>
     </section>
