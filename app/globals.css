@@ -397,32 +397,23 @@ html {
   overflow: hidden;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, black 45%, transparent 100%);
-  mask-image: radial-gradient(120% 90% at 50% 40%, black 45%, transparent 100%);
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 58% 360px at 50% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 58% 360px at 50% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
 }
 
 .about__glow {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      58cqw 58cqw at 0% 0%,
-      rgba(5, 196, 130, 0.26) 0%,
-      rgba(5, 196, 130, 0.24) 7%,
-      rgba(5, 196, 130, 0.15) 22%,
-      rgba(5, 196, 130, 0.09) 38%,
-      rgba(5, 196, 130, 0.016) 58%,
-      rgba(5, 196, 130, 0) 66%
-    ),
-    radial-gradient(
-      74cqw 82cqw at 0% 0%,
-      rgba(14, 14, 14, 0) 37%,
-      rgba(14, 14, 14, 0.78) 56%,
-      #0e0e0e 76%
-    );
+  background: radial-gradient(
+    55% 40% at 50% 0%,
+    rgba(0, 242, 163, 0.14) 0%,
+    rgba(0, 242, 163, 0.05) 38%,
+    rgba(14, 14, 14, 0) 70%
+  );
 }
 
 /* Section header (new design): empty space on top, then the centred
@@ -810,17 +801,7 @@ html {
     aspect-ratio: auto;
     padding: calc(104px + env(safe-area-inset-top, 0px)) calc(22px + env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) calc(22px + env(safe-area-inset-left, 0px));
     background-color: #0e0e0e;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      radial-gradient(
-        110% 60% at 0% 0%,
-        rgba(7, 188, 127, 0.22) 0%,
-        rgba(7, 188, 127, 0.06) 40%,
-        rgba(14, 14, 14, 0) 68%
-      );
-    background-size: 64px 64px, 64px 64px, auto;
-    background-repeat: repeat, repeat, no-repeat;
+    background-image: none;
   }
 
     .about__portrait {
@@ -900,21 +881,98 @@ html {
   position: relative;
   z-index: 1;
   overflow: clip;
-  background:
-    linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px),
-    #0e0e0e;
-  background-size: 64px 64px, 64px 64px, auto;
-  background-position: center top, center top, 0 0;
-  padding: clamp(72px, 7vw, 120px) clamp(20px, 4.5vw, 72px) clamp(64px, 6vw, 110px);
+  background: #0e0e0e;
+  padding: 0 clamp(20px, 4.5vw, 72px) clamp(64px, 6vw, 110px);
 }
 
 .projects::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 460px;
   pointer-events: none;
-  background: radial-gradient(90% 70% at 50% 0%, rgba(14,14,14,0) 30%, #0e0e0e 88%);
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.075) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 58% 360px at 50% 0%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 58% 360px at 50% 0%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
+}
+
+/* ---------------------------------------------------------------- */
+/* Lamp divider (About Me & Selected Projects, centered glow only)   */
+/* ---------------------------------------------------------------- */
+.lamp-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(110px, 12vw, 150px);
+  margin: 0 auto;
+  overflow: visible;
+  pointer-events: none;
+  --lamp-color: #00f2a3;
+}
+
+.lamp-divider--about {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: clamp(120px, 13vw, 170px);
+}
+
+.lamp-divider__anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lamp-divider__anchor--glow {
+  top: -40px;
+}
+
+.lamp-divider__bar {
+  width: min(560px, 78vw);
+  height: 2px;
+  border-radius: 999px;
+  background: var(--lamp-color);
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--lamp-color) 90%, transparent),
+    0 0 36px color-mix(in srgb, var(--lamp-color) 60%, transparent);
+  transform-origin: center;
+}
+
+.lamp-divider__glow-core {
+  width: min(460px, 70vw);
+  height: 110px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--lamp-color) 55%, transparent) 0%,
+    color-mix(in srgb, var(--lamp-color) 18%, transparent) 48%,
+    transparent 76%
+  );
+  filter: blur(26px);
+  transform-origin: center;
+}
+
+.lamp-divider__cone {
+  width: min(920px, 100vw);
+  height: 240px;
+  background: radial-gradient(
+    55% 85% at 50% 0%,
+    color-mix(in srgb, var(--lamp-color) 32%, transparent) 0%,
+    color-mix(in srgb, var(--lamp-color) 12%, transparent) 38%,
+    transparent 74%
+  );
+  transform-origin: center top;
 }
 
 .projects__head { position: relative; text-align: center; margin-bottom: clamp(40px, 4vw, 64px); }

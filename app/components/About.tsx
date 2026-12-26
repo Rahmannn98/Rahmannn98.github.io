@@ -1,5 +1,6 @@
 import Image from "next/image";
 import TextMorph from "./TextMorph";
+import LampTransition from "./LampTransition";
 
 const tools = [
   { name: "GitHub", icon: "/github.png", width: "94.5%" },
@@ -17,6 +18,7 @@ export default function About() {
         <div className="about__bg" aria-hidden="true">
           <div className="about__glow" />
         </div>
+        <LampTransition color="#00f2a3" className="lamp-divider--about" />
 
         <div className="about__header">
           <h2 id="about-title" className="about__title">

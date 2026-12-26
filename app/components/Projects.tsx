@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useScroll } from "framer-motion";
 import { projects } from "../data/projects";
 import StackingProjectCard from "./StackingProjectCard";
+import LampTransition from "./LampTransition";
 
 export default function Projects() {
   const listRef = useRef<HTMLDivElement>(null);
@@ -16,6 +17,8 @@ export default function Projects() {
 
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
+      <LampTransition color="#00f2a3" />
+
       <div className="projects__head">
         <h2 id="projects-title" className="projects__title">
           Selected <span className="projects__title-accent">Projects</span>

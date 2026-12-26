@@ -84,7 +84,7 @@ type DockItemProps = {
   mouseX: MotionValue<number>;
   isActive: boolean;
   isExpanded: boolean;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
 };
 
 function DockItem({ item, mouseX, isActive, isExpanded, onSelect }: DockItemProps) {
@@ -113,7 +113,7 @@ function DockItem({ item, mouseX, isActive, isExpanded, onSelect }: DockItemProp
       style={isExpanded ? { width: size, height: size, y } : undefined}
       onClick={(event) => {
         event.stopPropagation();
-        onSelect(item.id);
+        onSelect(item.id, event);
       }}
       className={"dock-nav__item" + (isActive ? " is-active" : "")}
     >
@@ -175,6 +175,40 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const handleSelect = (
+    id: string,
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    setActiveId(id);
+
+    if (id === "home") {
+      const homeEl = document.getElementById("home");
+      if (homeEl) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.history.replaceState(null, "", "#home");
+      }
+      return;
+    }
+
+    if (id === "about") {
+      const heroEl = document.getElementById("home");
+      if (heroEl) {
+        event.preventDefault();
+        window.scrollTo({ top: heroEl.offsetHeight, behavior: "smooth" });
+        window.history.replaceState(null, "", "#about");
+      }
+      return;
+    }
+
+    const target = document.getElementById(id);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
+
   const handleNavClick = (event: React.MouseEvent) => {
     if (!isExpanded) {
       event.preventDefault();
@@ -210,7 +244,7 @@ export default function Navbar() {
               mouseX={mouseX}
               isActive={activeId === item.id}
               isExpanded={isExpanded}
-              onSelect={setActiveId}
+              onSelect={handleSelect}
             />
           ))}
         </motion.div>
