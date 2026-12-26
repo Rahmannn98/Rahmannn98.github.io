@@ -32,15 +32,26 @@ export default function Projects() {
             progress={scrollYProgress}
           >
             <article className="project-card">
+            <div className={`project-card__media project-card__media--${project.slug}`}>
+              <span className="project-card__ghost" aria-hidden="true">{project.name}</span>
+              <div className="project-card__images">
+                {project.cardImages.map((img) => (
+                  <Image
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt}
+                    width={img.width}
+                    height={img.height}
+                    sizes="(max-width: 1023px) 100vw, 40vw"
+                    className="project-card__img"
+                    loading={index === 0 ? "eager" : undefined}
+                  />
+                ))}
+              </div>
+            </div>
+
             <div className="project-card__info">
               <h3 className="project-card__name">
-                <Image
-                  src={project.icon}
-                  alt=""
-                  width={64}
-                  height={64}
-                  className="project-card__icon"
-                />
                 <span>{project.name}</span>
               </h3>
               <p className="project-card__desc">{project.description}</p>
@@ -66,24 +77,6 @@ export default function Projects() {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
                   </span>
                 </Link>
-              </div>
-            </div>
-
-            <div className={`project-card__media project-card__media--${project.slug}`}>
-              <span className="project-card__ghost" aria-hidden="true">{project.name}</span>
-              <div className="project-card__images">
-                {project.cardImages.map((img) => (
-                  <Image
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    width={img.width}
-                    height={img.height}
-                    sizes="(max-width: 1023px) 100vw, 40vw"
-                    className="project-card__img"
-                    loading={index === 0 ? "eager" : undefined}
-                  />
-                ))}
               </div>
             </div>
             </article>

@@ -3,25 +3,26 @@
 import * as React from "react";
 import {
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
   type Variants,
 } from "framer-motion";
-import { Menu } from "lucide-react";
+import { Home, User, FolderKanban, Images, Mail, Menu } from "lucide-react";
 
 const navigationItems = [
-  { label: "Home", href: "#home", isActive: true },
-  { label: "About Me", href: "#about", isActive: false },
-  { label: "Projects", href: "/#projects", isActive: false },
-  { label: "Album", href: "#album", isActive: false },
-  { label: "Contact", href: "#contact", isActive: false },
+  { label: "Home", href: "#home", id: "home", icon: Home },
+  { label: "About Me", href: "#about", id: "about", icon: User },
+  { label: "Projects", href: "/#projects", id: "projects", icon: FolderKanban },
+  { label: "Album", href: "#album", id: "album", icon: Images },
+  { label: "Contact", href: "#contact", id: "contact", icon: Mail },
 ];
+
 const EXPAND_SCROLL_THRESHOLD = 80;
 
-/* Ported from the 21st.dev "@larsen66" NavigationMenu reference: a pill
-   that springs between expanded (auto width, staggered items) and a
-   collapsed 3rem circle where the menu icon pops in late. Width does
-   all the work — no CSS transitions fight the spring. */
 const containerVariants: Variants = {
   expanded: {
     y: 0,
@@ -33,20 +34,20 @@ const containerVariants: Variants = {
       type: "spring",
       damping: 20,
       stiffness: 300,
-      staggerChildren: 0.07,
-      delayChildren: 0.2,
+      staggerChildren: 0.06,
+      delayChildren: 0.15,
     },
   },
   collapsed: {
     y: 0,
     opacity: 1,
-    width: "3rem",
+    width: "3.25rem",
     transition: {
       type: "spring",
       damping: 20,
       stiffness: 300,
       when: "afterChildren",
-      staggerChildren: 0.05,
+      staggerChildren: 0.04,
       staggerDirection: -1,
     },
   },
@@ -55,15 +56,13 @@ const containerVariants: Variants = {
 const itemVariants: Variants = {
   expanded: {
     opacity: 1,
-    x: 0,
     scale: 1,
     transition: { type: "spring", damping: 15 },
   },
   collapsed: {
     opacity: 0,
-    x: -20,
-    scale: 0.95,
-    transition: { duration: 0.2 },
+    scale: 0.75,
+    transition: { duration: 0.18 },
   },
 };
 
@@ -71,7 +70,7 @@ const collapsedIconVariants: Variants = {
   expanded: {
     opacity: 0,
     scale: 0.8,
-    transition: { duration: 0.2 },
+    transition: { duration: 0.18 },
   },
   collapsed: {
     opacity: 1,
@@ -80,8 +79,58 @@ const collapsedIconVariants: Variants = {
   },
 };
 
+type DockItemProps = {
+  item: (typeof navigationItems)[number];
+  mouseX: MotionValue<number>;
+  isActive: boolean;
+  isExpanded: boolean;
+  onSelect: (id: string) => void;
+};
+
+function DockItem({ item, mouseX, isActive, isExpanded, onSelect }: DockItemProps) {
+  const ref = React.useRef<HTMLAnchorElement>(null);
+
+  const distance = useTransform(mouseX, (val) => {
+    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+    return val - bounds.x - bounds.width / 2;
+  });
+
+  const sizeSync = useTransform(distance, [-110, 0, 110], [42, 56, 42]);
+  const size = useSpring(sizeSync, { mass: 0.12, stiffness: 220, damping: 16 });
+
+  const liftSync = useTransform(distance, [-110, 0, 110], [0, 7, 0]);
+  const y = useSpring(liftSync, { mass: 0.12, stiffness: 220, damping: 16 });
+
+  const Icon = item.icon;
+
+  return (
+    <motion.a
+      ref={ref}
+      href={item.href}
+      aria-label={item.label}
+      aria-current={isActive ? "page" : undefined}
+      variants={itemVariants}
+      style={isExpanded ? { width: size, height: size, y } : undefined}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelect(item.id);
+      }}
+      className={"dock-nav__item" + (isActive ? " is-active" : "")}
+    >
+      <Icon className="dock-nav__icon" strokeWidth={1.85} />
+      {isActive && <span className="dock-nav__dot" aria-hidden="true" />}
+    </motion.a>
+  );
+}
+
+/**
+ * Icon-only Dock navigation (adapted from 21st.dev "@ruixen.ui/components/dock")
+ * with the scroll-based collapse/expand pill animation.
+ */
 export default function Navbar() {
   const [isExpanded, setExpanded] = React.useState(true);
+  const [activeId, setActiveId] = React.useState("home");
+  const mouseX = useMotionValue(Infinity);
   const { scrollY } = useScroll();
   const lastScrollY = React.useRef(0);
   const scrollPositionOnCollapse = React.useRef(0);
@@ -90,6 +139,7 @@ export default function Navbar() {
     const previous = lastScrollY.current;
     if (isExpanded && latest > previous && latest > 150) {
       setExpanded(false);
+      mouseX.set(Infinity);
       scrollPositionOnCollapse.current = latest;
     } else if (
       !isExpanded &&
@@ -101,6 +151,30 @@ export default function Navbar() {
     lastScrollY.current = latest;
   });
 
+  React.useEffect(() => {
+    const ids = navigationItems.map((item) => item.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { threshold: [0.2, 0.5, 0.8] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const handleNavClick = (event: React.MouseEvent) => {
     if (!isExpanded) {
       event.preventDefault();
@@ -109,42 +183,44 @@ export default function Navbar() {
   };
 
   return (
-    <header className="home-nav">
+    <header className="home-nav dock-nav">
       <motion.nav
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -40, opacity: 0 }}
         animate={isExpanded ? "expanded" : "collapsed"}
         variants={containerVariants}
-        whileHover={isExpanded ? {} : { scale: 1.1 }}
+        whileHover={isExpanded ? {} : { scale: 1.08 }}
         whileTap={isExpanded ? {} : { scale: 0.95 }}
         onClick={handleNavClick}
+        onMouseMove={(event) => {
+          if (isExpanded) mouseX.set(event.pageX);
+        }}
+        onMouseLeave={() => mouseX.set(Infinity)}
         aria-label="Main navigation"
-        className={"home-nav__pill" + (isExpanded ? "" : " is-collapsed")}
+        className={"dock-nav__bar" + (isExpanded ? "" : " is-collapsed")}
       >
         <motion.div
-          className="home-nav__items"
+          className="dock-nav__items"
           aria-hidden={!isExpanded}
           inert={!isExpanded}
         >
           {navigationItems.map((item) => (
-            <motion.a
-              key={item.label}
-              href={item.href}
-              variants={itemVariants}
-              aria-current={item.isActive ? "page" : undefined}
-              onClick={(event) => event.stopPropagation()}
-              className={"home-nav__link" + (item.isActive ? " is-active" : "")}
-            >
-              {item.label}
-            </motion.a>
+            <DockItem
+              key={item.id}
+              item={item}
+              mouseX={mouseX}
+              isActive={activeId === item.id}
+              isExpanded={isExpanded}
+              onSelect={setActiveId}
+            />
           ))}
         </motion.div>
 
-        <div className="home-nav__collapsed-icon" aria-hidden="true">
+        <div className="dock-nav__collapsed-icon" aria-hidden="true">
           <motion.div
             variants={collapsedIconVariants}
             animate={isExpanded ? "expanded" : "collapsed"}
           >
-            <Menu size={22} strokeWidth={1.75} />
+            <Menu size={20} strokeWidth={1.85} />
           </motion.div>
         </div>
       </motion.nav>
