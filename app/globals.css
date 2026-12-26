@@ -294,6 +294,10 @@ html {
    so the background, portrait and copy always scale together.       */
 /* ---------------------------------------------------------------- */
 
+.about-wrap {
+  height: calc(min(100svh, 71.111vw) + 76.39vw);
+}
+
 .about {
   position: sticky;
   top: 0;
@@ -301,6 +305,12 @@ html {
   margin-top: calc(-1 * min(100svh, 71.111vw));
   background: #0e0e0e;
   overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .about-wrap {
+    height: auto;
+  }
 }
 
 /* Scroll room after About so its sticky range spans the hero lift:
@@ -857,5 +867,320 @@ html {
     width: clamp(42px, 7vw, 60px);
     height: clamp(42px, 7vw, 60px);
   }
+}
+
+/* ---------------------------------------------------------------- */
+/* Selected Projects (from uploads/Landing Page.svg)                */
+/* ---------------------------------------------------------------- */
+.projects {
+  scroll-margin-top: 96px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px),
+    #0e0e0e;
+  background-size: 64px 64px, 64px 64px, auto;
+  background-position: center top, center top, 0 0;
+  padding: clamp(72px, 7vw, 120px) clamp(20px, 4.5vw, 72px) clamp(64px, 6vw, 110px);
+}
+
+.projects::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(14,14,14,0) 30%, #0e0e0e 88%);
+}
+
+.projects__head { position: relative; text-align: center; margin-bottom: clamp(40px, 4vw, 64px); }
+.projects__title {
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.projects__title-accent { color: #00f2a3; }
+.projects__subtitle {
+  margin: .45em 0 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  color: #b8b8b8;
+}
+
+.projects__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.2vw, 36px);
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1.58fr .92fr;
+  gap: clamp(16px, 1.8vw, 32px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Structure stays fixed: copy on the left, mockup photo on the right. */
+
+.project-card__info {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(32px, 3.6vw, 60px) clamp(36px, 4vw, 68px);
+  min-height: 100%;
+  border: 1px dashed rgba(255,255,255,.22);
+  border-radius: 18px;
+  background: #0e0e0e;
+}
+.project-card__name {
+  display: flex; align-items: center; gap: .45em;
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  color: #fff;
+}
+.project-card__icon {
+  width: 1.35em; height: 1.35em; border-radius: 24%; object-fit: cover; flex: none;
+}
+.project-card__desc {
+  margin: 1.1em 0 0;
+  max-width: 32em;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: clamp(.95rem, 1.15vw, 1.08rem);
+  line-height: 1.55;
+  color: #d7d7d7;
+}
+.project-card__foot {
+  margin-top: auto;
+  padding-top: 2rem;
+  /* Tools on the left, View Project pinned to the bottom-right (reference). */
+  display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 1.25rem;
+}
+.project-card__tools { display: inline-flex; align-items: center; gap: .8em; margin: 0; font-family: var(--font-poppins), sans-serif; color: #cfcfcf; font-size: 1.08rem; }
+.project-card__tools-icons { display: inline-flex; gap: .5em; align-items: center; }
+.project-card__tool-icon { width: 2em; height: 2em; border-radius: 22%; object-fit: contain; }
+/* Same button language as the portrait card's "Get in touch" pill
+   (.about__portrait-contact): borderless black pill, white text, arrow
+   always visible at rest. On hover/focus the pill inverts to white with
+   black text and the arrow rotates to up-right inside a black circle
+   that scales/fades in behind it. Size/padding never change. Focus ring
+   matches the green accent outline used above. */
+.project-card__cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .55em;
+  flex: none;
+  padding: .68em .8em .68em 1.3em;
+  border: 0;
+  border-radius: 999px;
+  background: #000;
+  color: #fff; text-decoration: none; white-space: nowrap;
+  font-family: var(--font-poppins), sans-serif; font-size: 1rem; font-weight: 500; line-height: 1.15;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: background-color .45s ease, color .45s ease;
+}
+.project-card__cta:hover, .project-card__cta:focus-visible { background: #fff; color: #000; }
+.project-card__cta-label { display: inline-block; }
+.project-card__cta-arrow {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.8em; height: 1.8em;
+  border-radius: 50%;
+  flex: none;
+  transition: background-color .45s ease;
+}
+.project-card__cta-arrow::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0;
+  transform: scale(.55);
+  transition: opacity .45s ease, transform .5s cubic-bezier(.22,1,.36,1);
+}
+.project-card__cta-arrow svg {
+  position: relative;
+  width: 1em; height: 1em;
+  flex: none;
+  transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+.project-card__cta:hover .project-card__cta-arrow::before,
+.project-card__cta:focus-visible .project-card__cta-arrow::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.project-card__cta:hover .project-card__cta-arrow svg,
+.project-card__cta:focus-visible .project-card__cta-arrow svg {
+  transform: rotate(-45deg);
+  color: #fff;
+}
+.project-card__cta:focus-visible { outline: 2px solid #07bc7f; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .project-card__foot { flex-direction: column; align-items: flex-start; }
+  .project-card__cta { align-self: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card__cta, .project-card__cta-arrow, .project-card__cta-arrow::before, .project-card__cta-arrow svg { transition: none; }
+}
+
+.project-card__media {
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: clamp(52px, 4vw, 68px) clamp(10px, 1vw, 16px) 0;
+  border: 1px dashed rgba(255,255,255,.22);
+  border-radius: 18px;
+  background: #0e0e0e;
+  overflow: hidden;
+  min-height: clamp(320px, 25vw, 400px);
+}
+.project-card__ghost {
+  position: absolute; top: -0.24em; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-getai), sans-serif;
+  font-weight: 900;
+  font-size: clamp(4.6rem, 8.4vw, 8.6rem);
+  letter-spacing: .01em;
+  line-height: 1; white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.20);
+  pointer-events: none; user-select: none;
+}
+.project-card__images {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: center; gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin-top: -26px;
+}
+.project-card__img {
+  display: block; height: auto; max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.5);
+}
+.project-card__media .project-card__img {
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 16px 24px rgba(0,0,0,.45));
+}
+.project-card__media .project-card__img {
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-width: 0;
+  object-fit: contain;
+}
+
+/* Centre phone of three is prominent; side phones sit lower (reference). */
+.project-card__images:has(> :nth-child(3)) {
+  gap: 2px;
+  transform: translateY(14px) scale(1.07);
+  transform-origin: 50% 100%;
+}
+.project-card__images:has(> :nth-child(3)) > :nth-child(1) {
+  transform: translateY(17px) scale(.95);
+  margin-right: -26px;
+}
+.project-card__images:has(> :nth-child(3)) > :nth-child(3) {
+  transform: translateY(17px) scale(.95);
+  margin-left: -10px;
+}
+
+@media (max-width: 900px) {
+  .project-card { grid-template-columns: 1fr; }
+  .project-card__media {
+    min-height: 280px;
+    padding: clamp(56px, 15vw, 84px) 18px 22px;
+  }
+  .project-card__ghost { font-size: clamp(3.4rem, 17vw, 5.4rem); }
+  .project-card__images:has(> :nth-child(3)) { transform: translateY(12px) scale(1.05); transform-origin: 50% 100%; gap: 2px; }
+  .project-card__images:has(> :nth-child(3)) > :nth-child(1) { margin-right: -18px; }
+  .project-card__images:has(> :nth-child(3)) > :nth-child(3) { margin-left: -8px; }
+}
+/* Motion: slow gentle drift (respects the owner's reduced-motion setting
+   by slowing 3x instead of stopping, consistent with prior work). */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card__img { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card__img { transition: transform 1.8s ease; }
+}
+
+/* ---------------------------------------------------------------- */
+/* Project detail                                                    */
+/* ---------------------------------------------------------------- */
+body:has(.project-detail) .home-nav { display: none; }
+.project-detail {
+  position: relative;
+  background:
+    linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px),
+    #0e0e0e;
+  background-size: 64px 64px, 64px 64px, auto;
+  padding: clamp(28px, 4vw, 64px) clamp(20px, 5vw, 80px) clamp(72px, 7vw, 120px);
+}
+.project-detail__wrap { max-width: 1120px; margin: 0 auto; }
+.project-detail__back {
+  display: inline-flex; align-items: center; gap: .5em;
+  color: #cfcfcf; text-decoration: none; font-family: var(--font-poppins), sans-serif; font-size: .95rem;
+}
+.project-detail__back:hover, .project-detail__back:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.project-detail__hero { text-align: center; margin: 2.2rem 0 2.5rem; }
+.project-detail__icon { width: 76px; height: 76px; border-radius: 22%; object-fit: cover; margin: 0 auto; display: block; }
+.project-detail__title {
+  margin: .35em 0 0; font-family: var(--font-poppins), sans-serif; font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.02em; color: #fff;
+}
+.project-detail__platform {
+  display: inline-block; margin-top: 1rem; padding: .35em .9em;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+  font-family: var(--font-poppins), sans-serif; font-size: .85rem; color: #00f2a3;
+}
+.project-detail__intro { margin: 1.2rem auto 0; max-width: 38em; color: #d7d7d7; line-height: 1.65; font-family: var(--font-poppins), sans-serif; }
+.project-detail__gallery {
+  display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: flex-start;
+  margin: 0 0 3.5rem;
+}
+.project-detail__gallery img {
+  background: #0e0e0e;
+  max-width: min(100%, 760px); max-height: 560px; width: auto; height: auto; border-radius: 14px; object-fit: contain;
+  box-shadow: 0 20px 50px rgba(0,0,0,.55);
+}
+.project-detail__phase {
+  display: grid; grid-template-columns: 200px 1fr; gap: clamp(20px, 3vw, 48px);
+  padding: 2.2rem 0; border-top: 1px solid rgba(255,255,255,.14);
+}
+.project-detail__phase:last-of-type { border-bottom: 1px solid rgba(255,255,255,.14); }
+.project-detail__step { font-family: var(--font-poppins), sans-serif; color: #00f2a3; font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 .4rem; }
+.project-detail__phase-title { margin: 0; font-family: var(--font-poppins), sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.4vw, 2rem); color: #fff; }
+.project-detail__phase-body { color: #d7d7d7; line-height: 1.65; font-family: var(--font-poppins), sans-serif; }
+.project-detail__phase-body p { margin: 0 0 1rem; }
+.project-detail__phase-body ul { margin: 0; padding-left: 1.2em; }
+.project-detail__phase-body li { margin: .35rem 0; }
+.project-detail__next {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-top: 3rem;
+}
+.project-detail__next-link {
+  color: #fff; text-decoration: none; font-family: var(--font-poppins), sans-serif;
+  border: 1px solid rgba(255,255,255,.35); border-radius: .8em; padding: .85em 1.3em;
+  display: inline-flex; align-items: center; gap: .6em;
+}
+.project-detail__next-link:hover, .project-detail__next-link:focus-visible { background: #fff; color: #111; outline: none; }
+@media (max-width: 720px) {
+  .project-detail__phase { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card__cta, .project-detail__next-link { transition-duration: 1.2s; }
 }
 
