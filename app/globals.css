@@ -187,16 +187,11 @@ html {
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   overflow: visible;
-  will-change: width;
-  min-width: 3.25rem;
+  will-change: transform, opacity;
 }
 
-.dock-nav__bar.is-collapsed {
-  height: 3.25rem;
-  padding: 0;
-  align-items: center;
-  cursor: pointer;
-  overflow: hidden;
+.dock-nav__bar.is-hidden {
+  pointer-events: none;
 }
 
 .dock-nav__items {
@@ -204,21 +199,6 @@ html {
   align-items: flex-start;
   gap: 10px;
   flex-shrink: 0;
-}
-
-.dock-nav__bar.is-collapsed .dock-nav__items {
-  pointer-events: none;
-  opacity: 0;
-}
-
-.dock-nav__collapsed-icon {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  pointer-events: none;
 }
 
 .dock-nav__item {

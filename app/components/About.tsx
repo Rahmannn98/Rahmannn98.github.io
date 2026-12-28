@@ -57,7 +57,7 @@ export default function About() {
           <p className="about__text">
             Hello! You can call me <strong>Rahman</strong>. i’m a{" "}
             <strong className="about__em">
-              <TextMorph words={["Product Designer", "Developer", "Engineer"]} interval={2500} />
+              <TextMorph words={["Product Designer", "Developer"]} interval={2500} />
             </strong>{" "}
             works with
             the Apple ecosystem and a passion for turning complex problems into
