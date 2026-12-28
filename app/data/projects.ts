@@ -18,7 +18,7 @@ const xcode = { name: "Xcode", icon: "/icons/xcode.png" };
 const maps = { name: "Maps", icon: "/icons/maps.jpg" };
 const realityComposer = { name: "Reality Composer Pro", icon: "/icons/reality-composer.png" };
 
-const floratoryGallery: ProjectImage[] = [
+export const floratoryGallery: ProjectImage[] = [
   { src: "/images/projects/floratory/mockup-1.png", alt: "Floratory Akee plant detail on iPhone", width: 339, height: 612 },
   { src: "/images/projects/floratory/mockup-2.png", alt: "Floratory plant parameter matching on iPhone", width: 342, height: 630 },
   { src: "/images/projects/floratory/mockup-3.png", alt: "Floratory plant recommendations list on iPhone", width: 330, height: 585 },

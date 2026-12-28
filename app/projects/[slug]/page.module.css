@@ -109,3 +109,24 @@
 
 .prose section[id] { scroll-margin-top: 2rem; }
 .prose section:target h2 { color: var(--color-mint); }
+
+.website { margin-top: 1.5rem; }
+.website figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  font-size: .925rem;
+  color: #adbbb6;
+  margin-bottom: .75rem;
+}
+.website a { color: var(--color-mint); font-weight: 700; }
+.website a:hover { text-decoration: underline; }
+.website div {
+  max-height: min(70svh, 620px);
+  overflow-y: auto;
+  border: 1px solid #ffffff26;
+  border-radius: 1rem;
+  scrollbar-color: var(--color-mint) #181818;
+}
+.website img { display: block; width: 100%; height: auto; }

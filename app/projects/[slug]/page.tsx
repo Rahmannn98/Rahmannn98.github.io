@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/app/data/projects";
 import { stories } from "@/app/data/stories";
 import { jakarta } from "@/app/fonts/jakarta";
+import ProjectVideo from "./ProjectVideo";
 import DetailGallery from "./DetailGallery";
 import styles from "./page.module.css";
 
@@ -59,11 +60,15 @@ export default async function ProjectPage({
           </header>
 
           <figure>
-            <div className={styles.gallery}>
-              {project.gallery.map((img) => (
-                <Image key={img.src} {...img} alt={img.alt} />
-              ))}
-            </div>
+            {story.demo ? (
+              <ProjectVideo {...story.demo} />
+            ) : (
+              <div className={styles.gallery}>
+                {project.gallery.map((img) => (
+                  <Image key={img.src} {...img} alt={img.alt} />
+                ))}
+              </div>
+            )}
             <figcaption className={styles.caption}>{story.caption}</figcaption>
           </figure>
 
@@ -79,7 +84,7 @@ export default async function ProjectPage({
                 </ol>
               </nav>
             )}
-            {story.sections.map(({ title, anchor, paragraphs, steps, gallery }) => (
+            {story.sections.map(({ title, anchor, paragraphs, steps, gallery, website }) => (
               <section key={title} id={anchor}>
                 <h2>{title}</h2>
                 {paragraphs.map((paragraph) => (
@@ -89,6 +94,19 @@ export default async function ProjectPage({
                   <ol>
                     {steps.map((step) => <li key={step}>{step}</li>)}
                   </ol>
+                )}
+                {website && (
+                  <figure className={styles.website}>
+                    <figcaption>
+                      <span>Scroll to explore the design</span>
+                      <a href={website.url} target="_blank" rel="noopener noreferrer">
+                        Visit {new URL(website.url).hostname} ↗
+                      </a>
+                    </figcaption>
+                    <div role="region" aria-label="Landing page preview" tabIndex={0}>
+                      <Image {...website.preview} alt={website.preview.alt} />
+                    </div>
+                  </figure>
                 )}
                 {gallery && <DetailGallery {...gallery} />}
               </section>

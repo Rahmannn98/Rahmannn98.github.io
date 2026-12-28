@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import type { StoryGallery } from "@/app/data/stories";
+import ProjectVideo from "./ProjectVideo";
 import styles from "./gallery.module.css";
 
-export default function DetailGallery({ images, caption, layout }: StoryGallery) {
+export default function DetailGallery({ images, caption, layout, videos }: StoryGallery) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const current = images[index];
@@ -18,10 +19,12 @@ export default function DetailGallery({ images, caption, layout }: StoryGallery)
   return (
     <figure className={styles.figure}>
       <div className={styles[layout ?? (images.length > 2 ? "cards" : "pair")]}>
+        {videos?.map((video) => <ProjectVideo key={video.src} {...video} />)}
         {images.map((image, i) => (
           <button
             type="button"
             key={image.src}
+            className={image.height > image.width ? styles.portrait : undefined}
             aria-label={`Enlarge ${image.alt}`}
             aria-haspopup="dialog"
             onClick={() => {
@@ -48,9 +51,13 @@ export default function DetailGallery({ images, caption, layout }: StoryGallery)
         }}
       >
         <div className={styles.toolbar}>
-          <button type="button" aria-label="Previous image" onClick={() => move(-1)}><ArrowLeft /></button>
-          <span aria-live="polite">{index + 1} / {images.length}</span>
-          <button type="button" aria-label="Next image" onClick={() => move(1)}><ArrowRight /></button>
+          {images.length > 1 && (
+            <>
+              <button type="button" aria-label="Previous image" onClick={() => move(-1)}><ArrowLeft /></button>
+              <span aria-live="polite">{index + 1} / {images.length}</span>
+              <button type="button" aria-label="Next image" onClick={() => move(1)}><ArrowRight /></button>
+            </>
+          )}
           <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X /></button>
         </div>
         <a href={current.src} target="_blank" rel="noreferrer" aria-label="Open full size image in a new tab">

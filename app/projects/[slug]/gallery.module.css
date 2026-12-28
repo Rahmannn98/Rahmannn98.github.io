@@ -73,5 +73,57 @@
   padding: 9%;
 }
 
-.showcase button:first-child { grid-column: 1 / -1; }
+.showcase button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .showcase img { height: auto; }
+
+.showcase .portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.showcase .portrait img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
+.showcase .video:not(:fullscreen) {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 541px) {
+  .showcase:has(> video:first-child:nth-last-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.video {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  border-radius: .85rem;
+  background: #101010;
+}
+
+.stickers .video { grid-column: 1 / -1; }
+
+.showcase button:only-child {
+  max-width: 360px;
+  justify-self: center;
+}
+
+@media (max-width: 540px) {
+  .showcase .video {
+    grid-column: 1 / -1;
+    max-width: 330px;
+    justify-self: center;
+  }
+}
+
+.showcase:has(> button:not(.portrait):first-child + .portrait:last-child) {
+  grid-template-columns: 5fr 3fr;
+}

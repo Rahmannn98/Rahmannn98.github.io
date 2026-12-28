@@ -1,6 +1,16 @@
-import type { ProjectImage, ProjectSlug } from "./projects";
+import { floratoryGallery, type ProjectImage, type ProjectSlug } from "./projects";
+
+export type StoryVideo = {
+  src: string;
+  poster: string;
+  label: string;
+  portrait?: boolean;
+};
+
+const geoMedia = "/images/projects/geowise/detail/";
 
 export type StoryGallery = {
+  videos?: StoryVideo[];
   layout?: "stickers" | "showcase";
   caption: string;
   images: ProjectImage[];
@@ -18,6 +28,7 @@ const colourTypes = [
 
 type Story = {
   headline: string;
+  demo?: StoryVideo;
   intro: string;
   caption: string;
   opening: string;
@@ -27,6 +38,7 @@ type Story = {
     paragraphs: string[];
     steps?: string[];
     gallery?: StoryGallery;
+    website?: { url: string; preview: ProjectImage };
   }[];
 };
 
@@ -34,7 +46,12 @@ export const stories: Record<ProjectSlug, Story> = {
   geowise: {
     headline: "What can a mine become after it closes?",
     intro: "GeoWise helps reclamation teams plan how to reuse land after mining. I designed the site setup and map analysis screens for our macOS app.",
-    caption: "The map shows where each land use is recommended. The chart shows how much of the site it covers.",
+    demo: {
+      src: geoMedia + "demo.mp4",
+      poster: geoMedia + "demo-poster.webp",
+      label: "GeoWise app demo",
+    },
+    caption: "GeoWise in action · 2 min 5 sec",
     opening: "At Apple Developer Academy, our team worked with a geodesy professor and the head of reclamation at PT Antang Gunung Meratus. I wanted to understand how they’d explain a recommendation for one part of a mine when the land just across the road might be very different.",
     sections: [
       {
@@ -85,6 +102,18 @@ export const stories: Record<ProjectSlug, Story> = {
         ],
       },
       {
+        title: "Designing the GeoWise landing page",
+        anchor: "landing-page",
+        paragraphs: [
+          "On the Mac, I was designing for someone who already had a mine site to assess. On the website, I had to start a step earlier. Why does it matter what happens to a mine after it closes?",
+          "I designed the landing page around that question. I put the demo near the top, then broke the workflow into three steps so visitors could follow a site from the first upload to a reclamation plan.",
+        ],
+        website: {
+          url: "https://geowise.id",
+          preview: detailImage("geowise", "landing", 1512, 10802, "GeoWise landing page design, from the mine landscape and demo to the analysis workflow and team"),
+        },
+      },
+      {
         title: "Stickers for the showcase",
         anchor: "stickers",
         paragraphs: [
@@ -93,6 +122,11 @@ export const stories: Record<ProjectSlug, Story> = {
         ],
         gallery: {
           layout: "stickers",
+          videos: [{
+            src: geoMedia + "stickers.mp4",
+            poster: geoMedia + "stickers-poster.webp",
+            label: "Printed GeoWise giveaways at the showcase",
+          }],
           caption: "Two messages, the GeoWise icon and the wordmark.",
           images: [
             detailImage("geowise", "sticker-map", 1000, 790, "Map it. Plan it. Restore it. on three angled strips with a cursor"),
@@ -103,18 +137,59 @@ export const stories: Record<ProjectSlug, Story> = {
         },
       },
       {
-        title: "GeoWise at the Jakarta Graduate Showcase",
-        anchor: "showcase",
+        title: "Graduate Showcase Jakarta",
+        anchor: "showcase-jakarta",
         paragraphs: [
-          "At the Apple Developer Academy’s Jakarta Graduate Showcase, we set up a Mac so visitors could explore the allocation map. Jesse Choi was one of the people who stopped by our booth.",
+          "We first presented GeoWise at Graduate Showcase Jakarta. We set up a Mac at our booth so visitors could explore the allocation map and see how the terrain shaped our recommendations.",
+          "The stickers I’d designed were now sitting right beside the map that inspired them.",
         ],
         gallery: {
           layout: "showcase",
-          caption: "Our booth, the map demo and a photo from the showcase.",
+          caption: "Our team, the booth and the demo setup at Graduate Showcase Jakarta.",
           images: [
-            detailImage("geowise", "booth", 1800, 1013, "GeoWise booth at the Jakarta Graduate Showcase"),
-            detailImage("geowise", "demo", 1012, 1800, "GeoWise allocation map on a Mac surrounded by printed stickers"),
-            detailImage("geowise", "showcase-team", 1013, 1800, "Group photo in front of the GeoWise demo"),
+            detailImage("geowise", "jakarta-team", 1600, 900, "The GeoWise team at Graduate Showcase Jakarta"),
+            detailImage("geowise", "booth", 1800, 1013, "The GeoWise booth in Jakarta"),
+            detailImage("geowise", "jakarta-group", 1600, 900, "The team holding the GeoWise sign on the showcase floor"),
+            detailImage("geowise", "demo", 1012, 1800, "The allocation map on a Mac surrounded by printed stickers"),
+            detailImage("geowise", "jakarta-demo", 900, 1600, "The team gathered around the demo station in Jakarta"),
+          ],
+        },
+      },
+      {
+        title: "Graduate Showcase Indonesia",
+        anchor: "showcase",
+        paragraphs: [
+          "After Graduate Showcase Jakarta, the Apple Developer Academy selected GeoWise to advance to Graduate Showcase Indonesia. Jesse Choi was among the visitors who stopped by our booth at the national showcase.",
+        ],
+        gallery: {
+          layout: "showcase",
+          caption: "Our team at Graduate Showcase Indonesia.",
+          images: [
+            detailImage("geowise", "showcase-team", 1013, 1800, "Group photo in front of the GeoWise demo at Graduate Showcase Indonesia"),
+          ],
+        },
+      },
+      {
+        title: "IISE Expo BRIN 2026",
+        anchor: "iise-expo",
+        paragraphs: [
+          "We also brought GeoWise to the Indonesia Innovation Summit & Expo (IISE) in BSD, Tangerang. This time, I had a second role. I led the Academy’s showcase, coordinating 25 learners across six teams.",
+          "More than 100 visitors came to our booth to explore the six apps, including GeoWise.",
+        ],
+        gallery: {
+          layout: "showcase",
+          videos: [
+            {
+              src: geoMedia + "iise-recap.mp4",
+              poster: geoMedia + "iise-recap-poster.webp",
+              label: "GeoWise at IISE 2026, from the expo entrance to the live demo",
+              portrait: true,
+            },
+          ],
+          caption: "The GeoWise booth and the wider Academy team at IISE 2026.",
+          images: [
+            detailImage("geowise", "iise-team", 990, 1760, "GeoWise team holding the app sign at IISE Expo BRIN 2026"),
+            detailImage("geowise", "iise-academy", 900, 1600, "The Academy group on stage at IISE 2026"),
           ],
         },
       },
@@ -131,11 +206,48 @@ export const stories: Record<ProjectSlug, Story> = {
   floratory: {
     headline: "What will grow in the space I have?",
     intro: "Floratory helps home gardeners choose a plant and understand which growing conditions they might need to change.",
-    caption: "A plant’s overall match, its growing requirements and the list of recommended plants.",
+    demo: {
+      src: "/images/projects/floratory/detail/demo.mp4",
+      poster: "/images/projects/floratory/detail/demo-poster.webp",
+      label: "Floratory iPhone app demo",
+    },
+    caption: "Floratory on iPhone · 37 seconds · No audio",
     opening: "You’ve picked a sunny spot at home. Maybe you already have a plant in mind. Or maybe all you know is that you want to grow something there. Those two starting points shaped Floratory.",
     sections: [
       {
+        title: "Who are we designing for?",
+        anchor: "brainstorming",
+        paragraphs: [
+          "Floratory was my fifth project at the Apple Developer Academy. I worked with four teammates, coordinated conversations with stakeholders and helped shape the app’s information architecture and design system.",
+          "On our whiteboard, we started with a broad word, “farmer”. We narrowed our focus to people who grow plants occasionally at home. That gave me a more specific question to design around. What would someone need to know before buying a plant for their balcony?",
+        ],
+        gallery: {
+          layout: "showcase",
+          caption: "Our early notes on different kinds of growers and the challenges they face.",
+          images: [
+            detailImage("floratory", "brainstorm", 1600, 1200, "Sticky notes and research questions on our whiteboard"),
+            detailImage("floratory", "farmer-map", 1200, 1600, "Whiteboard diagram exploring different types of farmers"),
+          ],
+        },
+      },
+      {
+        title: "Working with BRIN and IPB University",
+        anchor: "partners",
+        paragraphs: [
+          "We worked with BRIN and visited IPB University in Bogor for research. My role was to connect those conversations with the decisions we were making about the app.",
+        ],
+        gallery: {
+          layout: "showcase",
+          caption: "Our team during a visit to BRIN.",
+          images: [
+            detailImage("floratory", "brin", 1600, 900, "Floratory team with our research partners at BRIN"),
+            detailImage("floratory", "brin-team", 1600, 900, "Group posing together beside the BRIN flag"),
+          ],
+        },
+      },
+      {
         title: "Starting with the garden",
+        anchor: "research",
         gallery: {
           caption: "We mapped who we could reach for research, then collected growing requirements for different plants.",
           images: [
@@ -144,12 +256,12 @@ export const stories: Record<ProjectSlug, Story> = {
           ],
         },
         paragraphs: [
-          "Floratory was my fifth Academy project. I worked with four teammates, coordinated conversations with stakeholders and helped shape the app’s information architecture and design system.",
-          "We worked with BRIN and IPB University and visited IPB in Bogor for research. One question guided how I organised the screens. How much does someone who gardens occasionally need to know before they can make a choice?",
+          "We collected growing requirements for each plant. Floratory compares six conditions at a location with what a plant needs. I wanted gardeners to be able to see which conditions they might need to change.",
         ],
       },
       {
         title: "Finding a plant and coming back to it",
+        anchor: "user-flow",
         gallery: {
           caption: "From early search and recommendation wireframes to the connected iPhone screens.",
           images: [
@@ -167,6 +279,22 @@ export const stories: Record<ProjectSlug, Story> = {
       },
       {
         title: "When a good match still needs attention",
+        anchor: "plant-match",
+        paragraphs: [
+          "In the example below, the plant prefers 24–27°C. The growing spot is 33°C. Rainfall is within range, so the two measurements tell very different stories.",
+          "That’s why the detail screen puts the preferred range beside the gardener’s own reading. A high match score makes it easy to shortlist a plant. Seeing the temperature gap gives the gardener a reason to take a second look before buying it.",
+        ],
+        gallery: {
+          caption: "Plant details, growing conditions and recommendations in Floratory.",
+          images: floratoryGallery,
+        },
+      },
+      {
+        title: "Designing for light and dark mode",
+        anchor: "design-system",
+        paragraphs: [
+          "I worked on colour and type styles for both modes so gardeners could pick out a plant’s preferred range and compare it with their own readings.",
+        ],
         gallery: {
           caption: "The colour and type styles I worked on for Floratory’s light and dark interfaces.",
           images: [
@@ -174,10 +302,21 @@ export const stories: Record<ProjectSlug, Story> = {
             detailImage("floratory", "type", 1321, 1105, "Typography scale for titles, labels and body text in both modes"),
           ],
         },
+      },
+      {
+        title: "Presenting Floratory on Pitching Day",
+        anchor: "pitching-day",
         paragraphs: [
-          "In the plant detail at the top of this page, the plant prefers 24–27°C. The growing spot is 33°C. Rainfall is within range, so the two measurements tell very different stories.",
-          "That’s why the detail screen puts the preferred range beside the gardener’s own reading. A high match score makes it easy to shortlist a plant. Seeing the temperature gap gives the gardener a reason to take a second look before buying it.",
+          "On Pitching Day, our team showed how a gardener could go from choosing a spot at home to finding a plant that fits. The interface drew praise during the pitch, and we had follow-up conversations about potential investment.",
         ],
+        gallery: {
+          layout: "showcase",
+          caption: "Presenting Floratory to the panel and a moment with the team during development.",
+          images: [
+            detailImage("floratory", "pitch", 1600, 1200, "Our team presenting Floratory to the panel"),
+            detailImage("floratory", "team", 900, 1600, "The Floratory team gathered around a workstation"),
+          ],
+        },
       },
     ],
   },
