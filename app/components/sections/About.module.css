@@ -1,0 +1,299 @@
+/* The spacer lets the hero scroll away while the section stays pinned. */
+.aboutWrap {
+  --hero-height: min(100svh, 71.111vw);
+  display: flow-root;
+}
+
+.about {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: calc(-1 * var(--hero-height));
+  background: #0e0e0e;
+  overflow: clip;
+}
+
+.curtainSpacer {
+  height: var(--hero-height);
+}
+
+.stage {
+  --dock-space: max(92px, calc(env(safe-area-inset-top, 0px) + 78px), min(3.8vw + 64px, 112px));
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 12.65% 18.9% 3.3% 46.5% 1fr;
+  align-items: start;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-top: var(--dock-space);
+  padding-bottom: 2rem;
+  color: #f5f5f5;
+}
+
+.stage::before {
+  --swing: 2.4deg;
+  content: "";
+  position: absolute;
+  top: -18.5cqw;
+  left: -1.5%;
+  width: 103%;
+  aspect-ratio: 1440 / 1072;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/blueprint_about.svg") center top / 100% auto no-repeat;
+  opacity: 0.72;
+  mask-image: linear-gradient(black 40%, transparent 72%);
+  transform-origin: 48% 32%;
+  animation: blueprintTurn 22s ease-in-out -11s infinite alternate;
+}
+
+@keyframes blueprintTurn {
+  from { transform: rotate(calc(-1 * var(--swing))); }
+  to { transform: rotate(var(--swing)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::before {
+    --swing: 1.2deg;
+    animation-duration: 32s;
+    animation-delay: -16s;
+  }
+}
+
+.header {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: max(24px, 15.9cqw - var(--dock-space)) 0 6.6cqw;
+}
+
+.title {
+  font-size: clamp(44px, 4.17cqw, 76px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.titleAccent {
+  background: linear-gradient(160deg, #00f2a3 20%, #008860 95%);
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin-top: 0.6cqw;
+  font-size: clamp(20px, 1.95cqw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  background: radial-gradient(ellipse 11em 140%, #fff, #888);
+  background-clip: text;
+  color: transparent;
+}
+
+.portrait {
+  grid-column: 2;
+  position: relative;
+  aspect-ratio: 320 / 390;
+  overflow: hidden;
+  border-radius: max(10px, 0.8cqw);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.portraitBlur {
+  position: absolute;
+  inset: 68% 0 0;
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(transparent, black 85%);
+}
+
+.portraitContact {
+  position: absolute;
+  bottom: 6.2%;
+  right: 6%;
+  --button-bg: #000;
+  --button-border: transparent;
+  --button-weight: 700;
+  --button-size: clamp(12px, 0.83cqw, 15px);
+}
+
+.content {
+  grid-column: 4;
+  min-width: 0;
+}
+
+.heading {
+  font-size: clamp(28px, 2.5cqw, 45px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: -0.12em 0 1.1cqw;
+  color: #e0e0e0;
+}
+
+.headingAccent {
+  background: linear-gradient(105deg, #00d69b, #008860);
+  background-clip: text;
+  color: transparent;
+}
+
+.text {
+  font-size: clamp(17px, 1.67cqw, 30px);
+  line-height: 1.3;
+}
+
+.text + .text {
+  margin-top: 1.55em;
+}
+
+.text strong {
+  font-weight: 700;
+}
+
+.em {
+  font-style: italic;
+}
+
+.tools {
+  margin-top: 1.8cqw;
+  margin-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.toolsMarquee {
+  pointer-events: none;
+  overflow: hidden;
+  padding: 0.4cqw 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.toolsTrack {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.917cqw; /* ~42px at the 1440 frame, like the reference */
+  animation: about-tools-marquee 48s linear infinite;
+}
+
+.toolsList {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2.917cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.069cqw;
+  height: 5.069cqw;
+}
+
+.tool img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 22%;
+}
+
+@keyframes about-tools-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolsTrack {
+    animation-duration: 90s;
+  }
+}
+
+@media (max-width: 1023px) {
+  .aboutWrap {
+    --hero-height: 100svh;
+  }
+
+  .stage {
+    grid-template-columns: 7% 26% 4% 56% 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .stage {
+    grid-template-columns: 1fr min(88%, 540px) 1fr;
+    row-gap: 32px;
+  }
+
+  .header {
+    margin: 20px 0 0;
+  }
+
+  .stage::before {
+    width: max(103%, 650px);
+    top: min(-18.5cqw, -110px);
+    left: 40%;
+    translate: -40% 0;
+  }
+
+  .portrait, .content {
+    grid-column: 2;
+  }
+
+  .portrait {
+    width: min(72vw, 280px);
+    justify-self: center;
+  }
+
+  .heading {
+    margin-bottom: 16px;
+  }
+
+  .text {
+    line-height: 1.5;
+  }
+
+  .tools {
+    margin-top: 28px;
+  }
+
+  .toolsTrack, .toolsList {
+    gap: 22px;
+  }
+
+  .tool {
+    width: 48px;
+    height: 48px;
+  }
+}

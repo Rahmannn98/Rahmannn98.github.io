@@ -1,0 +1,26 @@
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 3.7vw, 40px);
+  width: min(1035px, 100%);
+  margin: 0 auto;
+  padding-bottom: clamp(48px, 10vh, 120px);
+}
+
+.item {
+  position: sticky;
+  will-change: transform;
+}
+
+.motion {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .list {
+    gap: 20px;
+    padding-bottom: 32px;
+  }
+}

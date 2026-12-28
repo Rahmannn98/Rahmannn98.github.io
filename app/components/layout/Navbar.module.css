@@ -1,0 +1,114 @@
+/* ---------------------------------------------------------------- */
+/* Dock navigation (adapted from 21st.dev @ruixen.ui/dock)           */
+/* ---------------------------------------------------------------- */
+
+.dockNav {
+  position: fixed;
+  top: max(clamp(20px, 3.8vw, 48px), calc(env(safe-area-inset-top, 0px) + 12px));
+  bottom: auto;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bar {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 60px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(14, 14, 14, 0.72);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.bar.isHidden {
+  pointer-events: none;
+}
+
+.items {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.item:hover,
+.item:focus-visible {
+  color: #ffffff;
+  border-color: rgba(0, 242, 163, 0.55);
+  background: rgba(0, 242, 163, 0.12);
+  box-shadow: 0 0 20px rgba(0, 242, 163, 0.22);
+  outline: none;
+}
+
+.item.isActive {
+  color: #00f2a3;
+  border-color: rgba(0, 242, 163, 0.45);
+  background: rgba(0, 242, 163, 0.1);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dot {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #00f2a3;
+  box-shadow: 0 0 6px rgba(0, 242, 163, 0.5);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 639px) {
+  .bar {
+    height: 56px;
+    padding: 7px 10px;
+  }
+
+  .items {
+    gap: 8px;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}

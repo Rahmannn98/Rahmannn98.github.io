@@ -1,0 +1,27 @@
+.morphingText {
+  display: inline-block;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: #00f2a3;
+  animation: morphing-caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes morphing-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

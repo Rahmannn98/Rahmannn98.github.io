@@ -1,5 +1,4 @@
-import ShutterText from "./ShutterText";
-import MorphingText from "./MorphingText";
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -8,15 +7,20 @@ export default function Hero() {
 
       <div className="home__mark">
         <h1 id="home-title" className="home__title">
-          <ShutterText text="Portfolio" />
+          Portfolio
         </h1>
+        <Image
+          className="home__script"
+          src="/product-design.svg"
+          alt="Product Design"
+          width={512}
+          height={168}
+          priority
+        />
         <span className="home__year" aria-hidden="true">
-          {/* Animasi ketik/morphing sama seperti label di bawahnya;
-              kata yang sama diulang agar "2027" terhapus lalu mengetik ulang. */}
-          <MorphingText words={["2027", "2027"]} interval={3000} />
+          2027
         </span>
       </div>
-
     </section>
   );
 }

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "../../data/projects";
+import { getProject, projects } from "@/app/data/projects";
+import { stories } from "@/app/data/stories";
+import { jakarta } from "@/app/fonts/jakarta";
+import DetailGallery from "./DetailGallery";
+import styles from "./page.module.css";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -18,7 +22,7 @@ export async function generateMetadata({
   if (!project) return { title: "Project not found | Saifulloh Rahman" };
   return {
     title: `${project.name} | Saifulloh Rahman`,
-    description: project.description,
+    description: stories[project.slug].intro,
   };
 }
 
@@ -31,69 +35,75 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const idx = projects.findIndex((p) => p.slug === project!.slug);
+  const story = stories[project.slug];
+  const contents = story.sections.filter((section) => section.anchor);
+  const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
 
   return (
-    <main className="project-detail">
-      <div className="project-detail__wrap">
-        <Link className="project-detail__back" href="/#projects">
+    <main className={`${styles.projectDetail} ${jakarta.className}`}>
+      <div className={styles.wrap}>
+        <Link className={styles.back} href="/#projects">
           <span aria-hidden="true">&larr;</span> Back to projects
         </Link>
 
-        <header className="project-detail__hero">
-          <Image
-            src={project!.icon}
-            alt=""
-            width={152}
-            height={152}
-            className="project-detail__icon"
-          />
-          <h1 className="project-detail__title">{project!.name}</h1>
-          <span className="project-detail__platform">{project!.platform}</span>
-          <p className="project-detail__intro">{project!.overview}</p>
-        </header>
-
-        <div className="project-detail__gallery">
-          {project!.gallery.map((img) => (
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              width={img.width}
-              height={img.height}
-              sizes="(max-width: 1023px) 100vw, 520px"
-            />
-          ))}
-        </div>
-
-        {project!.phases.map((phase, i) => (
-          <section key={phase.title} className="project-detail__phase" aria-labelledby={`phase-${phase.title.toLowerCase()}`}>
-            <div>
-              <p className="project-detail__step">Phase 0{i + 1}</p>
-              <h2 id={`phase-${phase.title.toLowerCase()}`} className="project-detail__phase-title">
-                {phase.title}
-              </h2>
+        <article>
+          <header className={styles.hero}>
+            <div className={styles.label}>
+              <Image src={project.icon} alt="" width={44} height={44} />
+              {project.name} · {project.platform}
             </div>
-            <div className="project-detail__phase-body">
-              <p>{phase.summary}</p>
-              <ul>
-                {phase.points.map((point) => (
-                  <li key={point}>{point}</li>
+            <h1>{story.headline}</h1>
+            <p>{story.intro}</p>
+            <span>By Saifulloh Rahman</span>
+          </header>
+
+          <figure>
+            <div className={styles.gallery}>
+              {project.gallery.map((img) => (
+                <Image key={img.src} {...img} alt={img.alt} />
+              ))}
+            </div>
+            <figcaption className={styles.caption}>{story.caption}</figcaption>
+          </figure>
+
+          <div className={styles.prose}>
+            <p>{story.opening}</p>
+            {contents.length > 0 && (
+              <nav className={styles.contents} aria-label="On this page">
+                <strong>On this page</strong>
+                <ol>
+                  {contents.map(({ anchor, title }) => (
+                    <li key={anchor}><a href={`#${anchor}`}>{title}</a></li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            {story.sections.map(({ title, anchor, paragraphs, steps, gallery }) => (
+              <section key={title} id={anchor}>
+                <h2>{title}</h2>
+                {paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
                 ))}
-              </ul>
-            </div>
-          </section>
-        ))}
+                {steps && (
+                  <ol>
+                    {steps.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                )}
+                {gallery && <DetailGallery {...gallery} />}
+              </section>
+            ))}
+          </div>
+        </article>
 
-        <div className="project-detail__next">
-          <Link className="project-detail__next-link" href={`/projects/${next.slug}/`}>
+        <nav aria-label="More from the portfolio" className={styles.next}>
+          <Link className={styles.nextLink} href={`/projects/${next.slug}/`}>
             Next project: {next.name} <span aria-hidden="true">&rarr;</span>
           </Link>
-          <Link className="project-detail__next-link" href="/#about">
+          <Link className={styles.nextLink} href="/#about">
             About me
           </Link>
-        </div>
+        </nav>
       </div>
     </main>
   );

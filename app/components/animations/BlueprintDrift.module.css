@@ -1,0 +1,67 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --travel: -6%;
+}
+
+/* Mirror the same transparent artwork at the two outer edges. */
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 47.57%;
+  aspect-ratio: 685 / 1024;
+  /* Only the original SVG shapes pick up the moving highlight. */
+  mask: url("/Blueprint.svg") center / contain no-repeat;
+  background: linear-gradient(
+    165deg,
+    #dedede 40%,
+    #fff 50%,
+    #dedede 60%
+  ) 0 100% / 100% 260% no-repeat;
+  animation:
+    drift 6s ease-in-out -3s infinite alternate,
+    highlight 8s linear -2s infinite;
+}
+
+.backdrop::before {
+  left: 0;
+  scale: -1 1;
+}
+
+.backdrop::after {
+  right: 0;
+  animation-duration: 7s, 9s;
+  animation-delay: -10s, -6s;
+}
+
+@keyframes highlight {
+  from { background-position: 0 100%; }
+  to { background-position: 0 0; }
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--travel)); }
+}
+
+@media (max-width: 639px) {
+  .backdrop::before,
+  .backdrop::after {
+    width: 66%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    --travel: -3%;
+  }
+
+  .backdrop::before,
+  .backdrop::after {
+    animation-duration: 8s, 14s;
+  }
+}

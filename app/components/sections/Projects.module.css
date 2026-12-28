@@ -1,0 +1,68 @@
+/* ---------------------------------------------------------------- */
+/* Selected Projects (from uploads/Landing Page.svg)                */
+/* ---------------------------------------------------------------- */
+.projects {
+  scroll-margin-top: 96px;
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  background: #0e0e0e;
+  padding: 0 clamp(20px, 3.5vw, 72px) clamp(64px, 6vw, 110px);
+}
+
+.projects::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 460px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.075) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 58% 360px at 50% 0%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(ellipse 58% 360px at 50% 0%, #000 0%, rgba(0,0,0,0.45) 45%, transparent 78%);
+}
+
+.head { position: relative; text-align: center; margin-bottom: clamp(40px, 4vw, 64px); }
+.title {
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.titleAccent {
+  background: radial-gradient(circle at 42% 48%, #5dffca 0%, #00f2a3 42%, #0b8a62 88%, #075940 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.subtitle {
+  display: inline-block;
+  margin: 0.75vw 0 0;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-size: 1.9vw;
+  line-height: 1.2;
+  background: radial-gradient(60% 120% at 50% 50%, #e5e5e5 0%, #9a9a9a 55%, #4a4a4a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 1023px) {
+  .title {
+    font-size: clamp(2.1rem, 9.5vw, 2.8rem);
+  }
+
+  .subtitle {
+    margin-top: 0.35rem;
+    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+  }
+}

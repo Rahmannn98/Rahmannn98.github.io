@@ -1,0 +1,101 @@
+/* ---------------------------------------------------------------- */
+/* Home hero — geometry is taken from uploads/Home.svg (1440 x 1024) */
+/* ---------------------------------------------------------------- */
+
+.home {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  width: 100%;
+  height: min(100svh, 71.111vw);
+  overflow: hidden;
+  background: #0e0e0e;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Seam into About — both sections share #0e0e0e; this fade only
+   softens the home circuit artwork and the ghost outline so there is
+   no visible cut between the hero and the About section. */
+.home::after {
+  display: none; /* curtain edge: hard bottom edge, no seam fade */
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 22%;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 14, 0) 0%,
+    rgba(14, 14, 14, 0.55) 55%,
+    #0e0e0e 100%
+  );
+  pointer-events: none;
+}
+
+/* "Portfolio" + "2027" composition */
+.mark {
+  --title-size: 13.534vw;
+  position: absolute;
+  top: 47.63%;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  margin-left: 1.248vw;
+  font-family: var(--font-getai), "DT Getai Grotesk Display", ui-sans-serif, sans-serif;
+  font-size: var(--title-size);
+  transform: translate(-50%, -50.6%);
+}
+
+.title {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.year {
+  position: absolute;
+  right: 0;
+  bottom: 67%;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: min(40px, 2.778vw);
+  line-height: 1;
+  letter-spacing: 0;
+  background: radial-gradient(circle at 42% 48%, #5dffca 0%, #00f2a3 42%, #0b8a62 88%, #075940 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .home {
+    height: 100svh;
+  }
+
+  .mark {
+    --title-size: 15.6vw;
+    margin-left: 0.9vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .mark {
+    --title-size: 19.2vw;
+    top: 46%;
+    margin-left: -0.45vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home {
+    will-change: auto;
+  }
+}

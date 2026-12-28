@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saifulloh Rahman · Portfolio
 
-## Getting Started
+Website portofolio dengan Next.js App Router, TypeScript, Tailwind CSS, CSS Modules, dan Framer Motion. GitHub Pages menyajikan hasil ekspor statis dari folder `out/`.
 
-First, run the development server:
+## Pengembangan
 
-```bash
+Gunakan Node.js 20.9 atau lebih baru dan npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000. Jalankan pemeriksaan berikut sebelum mengirim perubahan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Jika lingkungan membatasi Turbopack, gunakan `npm run build -- --webpack`. Setelah build berhasil, `npm start` menyajikan folder `out/` di http://127.0.0.1:3000 menggunakan Python 3.
 
-## Learn More
+## Struktur dan konten
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx` menyusun beranda. Komponen berada di `app/components/`, dikelompokkan dalam `layout`, `sections`, `animations`, dan `ui`.
+- Setiap komponen menyimpan CSS Module di samping file TSX. Gunakan `app/globals.css` untuk tema dan aturan global.
+- `app/data/profile.ts` menyimpan tujuan tautan kontak.
+- `app/data/projects.ts` menyediakan isi kartu dan halaman detail. Tambahkan proyek dengan slug unik dan gambar di `public/images/projects/<slug>/`. Gunakan `card.webp` dengan rasio 396 × 306 untuk pratinjau kartu dan isi `cardAlt` untuk deskripsinya. Gambar di `gallery` digunakan pada halaman detail.
+- `app/projects/[slug]/page.tsx` menghasilkan halaman detail untuk setiap proyek saat build.
+- Simpan ikon di `public/icons/` dan foto profil di `public/images/profile/`. Optimalkan gambar sebelum memasukkannya ke `public/` karena ekspor statis menyajikan file asli.
+- Gunakan `uploads/` untuk referensi desain lokal. Aplikasi tidak memerlukan folder ini saat build.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Workflow `.github/workflows/deploy.yml` berjalan saat push ke `main` atau dipicu manual. Workflow mengunggah isi `out/` ke GitHub Pages. Jalur aset mengasumsikan situs berada di root domain.

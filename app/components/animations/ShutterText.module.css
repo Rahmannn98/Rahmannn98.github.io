@@ -1,0 +1,23 @@
+.shutterText {
+  display: inline-block;
+}
+
+.char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-inline: 0.1vw;
+  vertical-align: top;
+}
+
+.base {
+  display: inline-block;
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+  color: #07bc7f;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
