@@ -7,7 +7,7 @@
   grid-template-columns: 38.26% minmax(0, 1fr);
   overflow: hidden;
   border-radius: 12px;
-  background: #0c0c0c;
+  background: var(--surface-card);
   color: white;
 }
 
@@ -55,8 +55,18 @@
   min-width: 0;
 }
 
-.name {
+.heading {
   margin-left: 1cqw;
+}
+
+.role {
+  margin-top: .35em;
+  color: var(--color-mint);
+  font-size: max(14px, 1.5cqw);
+  font-weight: 500;
+}
+
+.name {
   font-size: 4.1cqw;
   font-weight: 700;
   letter-spacing: -.025em;
@@ -127,8 +137,9 @@
     gap: 16px;
   }
 
+  .heading { margin-left: 0; }
+
   .name {
-    margin-left: 0;
     font-size: clamp(28px, 7cqw, 36px);
   }
 

@@ -1,5 +1,6 @@
 /* The spacer lets the hero scroll away while the section stays pinned. */
 .aboutWrap {
+  position: relative;
   --hero-height: min(100svh, 71.111vw);
   display: flow-root;
 }
@@ -9,9 +10,12 @@
   top: 0;
   z-index: 1;
   margin-top: calc(-1 * var(--hero-height));
-  background: #0e0e0e;
+  background: var(--color-ink);
   overflow: clip;
 }
+
+/* Follow the Hero edge while About is pinned underneath it. */
+.aboutWrap > [data-intensity] { z-index: 1; }
 
 .curtainSpacer {
   height: var(--hero-height);
@@ -46,15 +50,12 @@
 
 .header::before {
   height: clamp(290px, 28vw, 440px);
-  background:
-    linear-gradient(#ffffff0c 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, #ffffff0c 1px, transparent 1px) center / 48px 48px;
+  background: var(--blueprint-grid);
   mask-image: radial-gradient(ellipse, black 10%, transparent 76%);
 }
 
 .blueprint {
   aspect-ratio: 3 / 1;
-  --artwork: url("/images/about-blueprint.svg");
   opacity: .15;
   translate: -50% -60%;
 }

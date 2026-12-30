@@ -15,7 +15,7 @@ export const photos = {
   booklet: photo("booklet", 1200, 1600, "An illustrated booklet from the Apple Foundation Program"),
   cohort: photo("cohort", 1600, 900, "Apple Foundation Program group in the classroom"),
   foundationTeam: photo("foundation-team", 1600, 1200, "Rahman with his Apple Foundation Program team in 2024"),
-  session: photo("academy-session", 1600, 900, "Academy learners gathered for a group session"),
+  session: photo("academy-session", 1600, 900, "With my fellow learners at our final reflection session after the Graduate Showcase."),
   lounge: photo("lounge", 900, 1600, "A quiet moment in the Academy lounge"),
   jakarta: photo("jakarta", 900, 1600, "Rahman at Graduate Showcase Jakarta"),
   arrival: photo("arrival", 1200, 1600, "Rahman at Apple Developer Academy @UC Jakarta"),

@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { useInView } from "framer-motion";
 import styles from "./BlueprintDrawing.module.css";
 
-// Trace the major edges first. The original SVG supplies the fine detail.
+// These paths reveal the original artwork through a mask, so no lines shift at the end.
 const drawings = {
   about: [
     "M19 71V192M68 41H185M646 31H739M772 76V186",
@@ -35,15 +35,6 @@ const drawings = {
     "M624 83L627 67C627 60 660 65 658 74L655 88Q646 94 624 83ZM605 89L586 182M668 103L646 195",
     "M208 164A28 36 0 1 1 152 164A28 36 0 1 1 208 164ZM140 81L159 77V95L140 98ZM184 70L220 63V90L184 98Z",
   ],
-  contact: [
-    "M86 350L296 305M1139 59H1349",
-    "M86 181L305 134L338 287L119 334Z",
-    "M1354 208A110 110 0 1 1 1134 208A110 110 0 1 1 1354 208Z",
-    "M90 184L203 241Q215 247 224 236L303 139M120 330L185 235M334 284L235 225",
-    "M1138 178L1350 238M1274 102L1214 314M1291 221A49 110 16 1 1 1197 195A49 110 16 1 1 1291 221Z",
-    "M1003 176L1128 120L1106 217L1069 190L1048 210L1044 181ZM1044 181L1128 120L1058 185L1048 210",
-    "M1165 163Q1235 224 1344 214M1144 202Q1223 192 1323 253M979 201C934 239 1018 341 1136 299",
-  ],
 };
 
 export default function BlueprintDrawing({ name, className }: {
@@ -51,17 +42,32 @@ export default function BlueprintDrawing({ name, className }: {
   className: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const visible = useInView(ref, { amount: "some" });
+  const visible = useInView(ref);
+  const id = useId();
   return (
-    <span ref={ref} className={`${className} ${styles.drawing}`} aria-hidden data-visible={visible}>
-      <svg viewBox={name === "contact" ? "0 0 1440 420" : "0 0 800 266.667"}
-        fill="none" stroke="white" strokeLinecap="round" strokeLinejoin="round">
-        {drawings[name].map((group, index) =>
-          group.split(/(?=M)/).map((d, part) => (
-            <path key={d} d={d} pathLength={1}
-              style={{ animationDelay: `${index * 95 + part * 45}ms` }} />
-          ))
-        )}
+    <span className={`${className} ${styles.drawing}`} aria-hidden data-artwork={name} data-visible={visible}>
+      <span className={styles.trigger} ref={ref} />
+      <svg viewBox="0 0 800 266.667">
+        <defs>
+          <linearGradient id={`${id}-fade`} x2="0" y2="1">
+            <stop offset="70%" stopColor="white" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="267">
+            <g fill="none" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+              {drawings[name].map((group, index) => {
+                const parts = group.split(/(?=M)/);
+                return parts.map((d, part) => (
+                  <path key={d} d={d} pathLength={1}
+                    style={{ animationDelay: `${index * 165 + part * 150 / parts.length}ms` }} />
+                ));
+              })}
+            </g>
+            {/* A feathered edge fills in the small marks between the main strokes. */}
+            <rect width="800" height="390" fill={`url(#${id}-fade)`} />
+          </mask>
+        </defs>
+        <image href={`/images/${name}-blueprint.svg`} width="800" height="266.667" mask={`url(#${id})`} />
       </svg>
     </span>
   );

@@ -1,9 +1,9 @@
 import BlueprintDrawing from "../animations/BlueprintDrawing";
 import Image from "next/image";
 import ArrowLink from "../ui/ArrowLink";
-import LampTransition from "../animations/LampTransition";
 import RotatingText from "../animations/RotatingText";
 import { jakarta } from "@/app/fonts/jakarta";
+import SectionGlow from "../animations/SectionGlow";
 import styles from "./About.module.css";
 
 const tools = [
@@ -20,8 +20,6 @@ export default function About() {
     <div className={`${styles.aboutWrap} ${jakarta.className}`}>
       <section id="about" className={styles.about} aria-labelledby="about-title">
         <div className={styles.stage}>
-          <LampTransition overlay />
-
           <div className={styles.header}>
             <BlueprintDrawing name="about" className={styles.blueprint} />
             <h2 id="about-title" className={styles.title}>
@@ -93,6 +91,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <SectionGlow intensity="medium" />
       <div className={styles.curtainSpacer} aria-hidden="true" />
     </div>
   );

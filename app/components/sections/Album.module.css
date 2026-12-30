@@ -1,4 +1,5 @@
 .album {
+  position: relative;
   --dock-clearance: max(calc(clamp(20px, 3.8vw, 48px) + 78px), calc(env(safe-area-inset-top, 0px) + 90px));
   scroll-margin-top: var(--dock-clearance);
   padding: 0 5vw clamp(64px, 8vw, 130px);
@@ -8,7 +9,6 @@
 .header {
   position: relative;
   isolation: isolate;
-  background-color: var(--color-ink);
   display: grid;
   justify-items: center;
   align-content: center;
@@ -28,14 +28,11 @@
 }
 
 .header::before {
-  background:
-    linear-gradient(#ffffff0c 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, #ffffff0c 1px, transparent 1px) center / 48px 48px;
+  background: var(--blueprint-grid);
   mask-image: radial-gradient(ellipse, black 10%, transparent 76%);
 }
 
 .blueprint {
-  --artwork: url("/images/album-blueprint.svg");
   opacity: .15;
 }
 
@@ -68,7 +65,7 @@
 @media (max-width: 760px) {
   .header { min-height: 260px; }
   .header p { max-width: 23ch; }
-  .header .blueprint::before, .header .blueprint > svg {
+  .header .blueprint > svg {
     width: 118%;
     left: -9%;
   }

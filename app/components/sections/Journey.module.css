@@ -7,9 +7,7 @@
 }
 
 .journey::before, .sketch {
-  background:
-    linear-gradient(#ffffff0c 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, #ffffff0c 1px, transparent 1px) center / 48px 48px;
+  background: var(--blueprint-grid);
 }
 
 .journey::before {
@@ -62,7 +60,7 @@
   padding: 6px;
   border: 1px solid #a4dccc38;
   border-radius: 15px;
-  background: #111513;
+  background: var(--surface-card);
 }
 
 .frame {
@@ -75,7 +73,7 @@
 .layer {
   position: absolute;
   inset: 0;
-  background: #111513;
+  background: var(--surface-card);
   clip-path: inset(0 100% 0 0);
 }
 
@@ -136,7 +134,7 @@
   text-align: left;
   border-radius: 18px;
   border: 1px solid #ffffff18;
-  background: #131313;
+  background: var(--surface-card);
   padding: clamp(22px, 2.4vw, 36px);
   cursor: pointer;
 }

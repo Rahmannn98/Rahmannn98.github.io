@@ -2,6 +2,7 @@ import BlueprintDrawing from "../animations/BlueprintDrawing";
 import { Images } from "lucide-react";
 import { stories } from "@/app/data/stories";
 import AlbumFilter from "./AlbumFilter";
+import SectionGlow from "../animations/SectionGlow";
 import styles from "./Album.module.css";
 
 const photos = [stories.floratory, stories.geowise]
@@ -12,6 +13,7 @@ const photos = [stories.floratory, stories.geowise]
 export default function Album() {
   return (
     <section id="album" aria-labelledby="album-title" className={styles.album}>
+      <SectionGlow intensity="medium" />
       <header className={styles.header}>
         <BlueprintDrawing name="album" className={styles.blueprint} />
         <span className={styles.icon}><Images size={24} strokeWidth={1.5} aria-hidden /></span>

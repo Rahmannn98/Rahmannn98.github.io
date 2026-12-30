@@ -431,9 +431,9 @@ export const stories: Record<ProjectSlug, Story> = {
   },
   "enigma-bombe": {
     headline: "One radio room, three perspectives",
-    intro: "Our team built Enigma Bombe, a cooperative puzzle game for three players, during a two-week game jam. As the illustrator, I drew inspiration from the radio rooms of World War II.",
+    intro: "We built Enigma Bombe during a two-week game jam. In this multiplayer puzzle game, three players work together to turn ciphertext into a readable message. As the illustrator, I drew inspiration from the radio rooms of World War II.",
     caption: "Three views of the radio room, one for each player.",
-    opening: "Each player sees only part of the mission. What one player notices on their screen might be exactly what a teammate needs to hear.",
+    opening: "Each player sees a different part of the mission. To piece together the message, the Cryptanalyst, Bombe Operator and Validator have to talk each other through what they see.",
     sections: [
       {
         title: "The machine behind the game",

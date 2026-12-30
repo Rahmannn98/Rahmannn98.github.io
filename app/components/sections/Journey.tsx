@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight, PanelsTopLeft, Route } from "lucide-react";
 import { chapters } from "@/app/data/chapters";
+import SectionGlow from "../animations/SectionGlow";
 import styles from "./Journey.module.css";
 
 function Preview({ current }: { current: number }) {
@@ -47,6 +48,7 @@ export default function Journey() {
 
   return (
     <section id="journey" aria-labelledby="journey-title" className={styles.journey}>
+      <SectionGlow intensity="soft" />
       <div className={styles.layout}>
         <header className={styles.intro}>
           <div className={styles.label}><Route size={18} aria-hidden /> Field notes / 2022–2026</div>

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Button from "@/app/components/ui/Button";
+import SectionGlow from "../animations/SectionGlow";
 import styles from "./HowIWork.module.css";
 
 const steps = [
@@ -82,7 +83,7 @@ function Illustration({ drawing }: { drawing: string[] }) {
         const strokes = group.split(/(?=M)/);
         return strokes.map((d, i) => (
           <path key={d} d={d} pathLength={1} strokeWidth="1.7"
-            style={{ animationDelay: `${80 + layer * 200 + i * 200 / strokes.length}ms` }} />
+            style={{ animationDelay: `${layer * 360 + i * 300 / strokes.length}ms` }} />
         ));
       })}
     </svg>
@@ -113,6 +114,7 @@ export default function HowIWork() {
   const position = active / last * 100;
   return (
     <section id="work" ref={section} className={styles.work} aria-labelledby="work-title">
+      <SectionGlow intensity="soft" />
       <div className={styles.stage}>
         <header className={styles.heading}>
           <h2 id="work-title">How I <span>Work</span></h2>

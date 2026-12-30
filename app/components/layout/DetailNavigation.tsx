@@ -1,8 +1,8 @@
 "use client";
 
 import ArrowLink from "../ui/ArrowLink";
-import { ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import styles from "@/app/projects/[slug]/page.module.css";
 
 type Section = { anchor: string; label: string };
@@ -15,6 +15,9 @@ type Props = {
 
 export default function DetailNavigation({ sections, backSection, navigationLabel }: Props) {
   const [active, setActive] = useState("overview");
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -53,6 +56,31 @@ export default function DetailNavigation({ sections, backSection, navigationLabe
   }, [sections]);
 
   useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && !trigger.current?.contains(event.target) && !list.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus({ preventScroll: true });
+      }
+    }
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    const close = () => setOpen(false);
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  useEffect(() => {
     const menu = list.current;
     const link = menu?.querySelector<HTMLElement>("[aria-current]");
     if (!menu || !link) return;
@@ -60,29 +88,32 @@ export default function DetailNavigation({ sections, backSection, navigationLabe
     const bottom = top + link.offsetHeight;
     if (top < menu.scrollTop) menu.scrollTop = top;
     else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight;
-  }, [active]);
+  }, [active, open]);
 
   return (
-    <nav className={styles.caseNav} aria-label={navigationLabel}>
+    <nav className={styles.caseNav} aria-label={navigationLabel}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}>
       <ArrowLink className={styles.returnLink} backSection={backSection} />
       <strong>On this page</strong>
-      <ol ref={list}>
+      <button type="button" ref={trigger} className={styles.sectionPicker}
+        data-button="secondary" data-accent="mint" aria-expanded={open}
+        aria-controls={listId} onClick={() => setOpen(!open)}>
+        <span>{sections.find(({ anchor }) => anchor === active)?.label ?? "Overview"}</span>
+        <ChevronDown size={16} aria-hidden />
+      </button>
+      <ol ref={list} id={listId} data-open={open}>
         {sections.map(({ anchor, label }) => (
           <li key={anchor}>
-            <a href={`#${anchor}`} aria-current={anchor === active ? "location" : undefined}>{label}</a>
+            <a href={`#${anchor}`} aria-current={anchor === active ? "location" : undefined}
+              onClick={() => setOpen(false)}>
+              {label}
+              {anchor === active && <Check size={16} aria-hidden />}
+            </a>
           </li>
         ))}
       </ol>
-      <div className={styles.sectionPicker}>
-        <select aria-label="Jump to section" value={active} onChange={(event) => {
-          const id = event.currentTarget.value;
-          if (location.hash === "#" + id) document.getElementById(id)?.scrollIntoView();
-          else location.hash = id;
-        }}>
-          {sections.map(({ anchor, label }) => <option key={anchor} value={anchor}>{label}</option>)}
-        </select>
-        <ChevronDown size={16} aria-hidden />
-      </div>
     </nav>
   );
 }

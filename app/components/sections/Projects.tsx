@@ -1,14 +1,14 @@
 import BlueprintDrawing from "../animations/BlueprintDrawing";
 import { projects } from "@/app/data/projects";
-import LampTransition from "../animations/LampTransition";
 import ProjectCard from "../ui/ProjectCard";
 import ProjectStack from "../ui/ProjectStack";
+import SectionGlow from "../animations/SectionGlow";
 import styles from "./Projects.module.css";
 
 export default function Projects() {
   return (
     <section id="projects" className={styles.projects} aria-labelledby="projects-title">
-      <LampTransition color="#00f2a3" />
+      <SectionGlow intensity="strong" />
 
       <div className={styles.head}>
         <BlueprintDrawing name="projects" className={styles.blueprint} />

@@ -28,10 +28,13 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className={styles.info}>
-        <h3 className={styles.name}>{project.name}</h3>
+        <div className={styles.heading}>
+          <h3 className={styles.name}>{project.name}</h3>
+          {project.role && <p className={styles.role}>{project.role}</p>}
+        </div>
         <p className={styles.desc}>{project.description}</p>
         <div className={styles.foot}>
-          {project.role ? <p className={styles.tools}>{project.role}</p> : (
+          {project.tools.length > 0 && (
             <p className={styles.tools}>
               <span>Tools :</span>
               <span className={styles.toolsIcons}>
@@ -40,6 +43,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                     key={tool.name}
                     src={tool.icon}
                     alt={tool.name}
+                    title={tool.name}
                     width={80}
                     height={80}
                     className={styles.toolIcon}

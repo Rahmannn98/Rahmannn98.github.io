@@ -9,7 +9,7 @@ import Projects from "./components/sections/Projects";
 
 export default function Home() {
   return (
-    <main className="relative bg-[#0e0e0e]">
+    <main className="relative">
       <Navbar />
       <Hero />
       <About />

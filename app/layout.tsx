@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${getai.variable} ${poppins.variable}`}>
-      <body className="bg-[#0e0e0e] font-sans text-white antialiased">
+      <body className="font-sans text-white antialiased">
         {children}
       </body>
     </html>

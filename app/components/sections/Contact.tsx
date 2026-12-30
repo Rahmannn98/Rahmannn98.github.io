@@ -1,5 +1,5 @@
-import ContactMotion from "./ContactMotion";
-import BlueprintDrawing from "../animations/BlueprintDrawing";
+import ContactMotion, { ContactWordmark } from "./ContactMotion";
+import ContactBlueprint from "../animations/ContactBlueprint";
 import ArrowLink from "../ui/ArrowLink";
 import { ArrowUp, Globe, Mail } from "lucide-react";
 import { linkedinUrl } from "@/app/data/profile";
@@ -46,7 +46,7 @@ export default function Contact() {
         </div>
       </div>
       <div className={styles.content}>
-        <BlueprintDrawing name="contact" className={styles.blueprint} />
+        <ContactBlueprint className={styles.blueprint} />
         <h2 id="contact-title" className="font-display">Let’s Connect</h2>
         <p className={styles.copy}>Have a project in mind? Let’s work together.</p>
         <ArrowLink className={styles.primary} href={linkedinUrl}>
@@ -66,7 +66,7 @@ export default function Contact() {
         </div>
       </div>
       <footer className={styles.footer}>
-        <span className={styles.wordmark} aria-hidden="true">RAHMAN</span>
+        <ContactWordmark />
         <small>© {new Date().getFullYear()} Saifulloh Rahman</small>
         <a data-button="icon" href="#home" aria-label="Back to top" title="Back to top">
           <ArrowUp size={20} aria-hidden />

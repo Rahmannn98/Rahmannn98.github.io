@@ -1,6 +1,6 @@
 .projectDetail {
   padding: clamp(24px, 4vw, 60px) 5vw 5rem;
-  background: radial-gradient(ellipse 60% 420px at 50% 0, #10241e, transparent);
+  background-image: radial-gradient(ellipse 60% 420px at 50% 0, #00f2a312, transparent);
 }
 
 .hero span, .caption { color: #adbbb6; font-size: .925rem; }
@@ -44,9 +44,9 @@
   padding: 4%;
   border-radius: 1rem;
   background:
-    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 42px 42px,
-    linear-gradient(#ffffff08 1px, transparent 1px) 0 0 / 42px 42px,
-    radial-gradient(ellipse at center, #18302a, #131414 75%);
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 42px 42px,
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 42px 42px,
+    radial-gradient(ellipse at center, #00f2a314, transparent 75%) var(--surface-card);
 }
 
 .gallery img {
@@ -163,11 +163,11 @@
   font-weight: 650;
 }
 .caseNav ol a:not([aria-current]):hover { color: white; }
-.caseNav :is(ol a, select):focus-visible, .more a:focus-visible {
+.caseNav ol a:focus-visible, .more a:focus-visible {
   outline: 2px solid var(--color-mint);
   outline-offset: -2px;
 }
-.sectionPicker { display: none; }
+.sectionPicker, .caseNav ol svg { display: none; }
 
 .more { border-top: 1px solid #ffffff26; margin-top: 4rem; padding-top: 2.5rem; }
 .more h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.04em; font-weight: 700; }
@@ -180,7 +180,7 @@
 }
 .recommendation {
   border: 1px solid #ffffff20;
-  background: #141515;
+  background: var(--surface-card);
   border-radius: 1rem;
   overflow: hidden;
 }
@@ -201,29 +201,52 @@
     gap: .6rem;
     padding: .7rem 5vw;
     margin: calc(-1 * clamp(24px, 4vw, 60px)) -5vw 2.5rem;
-    background: #0e0e0ee8;
+    background: color-mix(in srgb, var(--color-ink) 91%, transparent);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid #ffffff1f;
     font-size: clamp(.76rem, 2vw, .93rem);
   }
   .caseNav ol, .caseNav strong { display: none; }
   .returnLink { align-self: center; }
-  .sectionPicker { display: flex; align-items: center; min-width: 0; position: relative; color: var(--color-mint); }
-  .sectionPicker select {
-    width: 100%;
-    appearance: none;
-    text-overflow: ellipsis;
-    padding: .75rem 1.85rem .75rem .65rem;
-    background: var(--button-surface);
-    border: 1px solid #ffffff20;
-    border-radius: var(--button-radius);
-    box-shadow: var(--button-shadow);
-    text-align: right;
-    cursor: pointer;
-    font-weight: 600;
+  .sectionPicker {
+    display: inline-flex;
+    min-width: 0;
+    color: var(--color-mint);
+    font-size: .9rem;
+    font-weight: 650;
   }
-  .sectionPicker option { background: var(--color-ink); color: white; }
-  .sectionPicker svg { position: absolute; right: .5rem; pointer-events: none; }
+  .sectionPicker span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sectionPicker svg, .caseNav ol svg { display: block; flex: none; }
+  .sectionPicker[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .caseNav ol[data-open="true"] {
+    display: block;
+    position: absolute;
+    top: calc(100% - .25rem);
+    right: 5vw;
+    width: min(17rem, 90vw);
+    max-height: min(60dvh, calc(100dvh - 6rem));
+    overscroll-behavior: contain;
+    padding: .4rem;
+    background: linear-gradient(#202020, var(--surface-raised));
+    border: 1px solid #ffffff20;
+    border-radius: calc(var(--button-radius) + 4px);
+    box-shadow: 0 12px 36px #0008, inset 0 1px #ffffff08;
+    color: #ededed;
+    font-size: .9rem;
+  }
+  .caseNav ol a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    min-height: 44px;
+    border: 0;
+    border-radius: 11px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .caseNav ol a[aria-current] { background: var(--button-selected); }
+  .caseNav ol a:not([aria-current]):hover { background: #ffffff0c; }
   .caseBody .prose section[id], .caseBody article { scroll-margin-top: 5.5rem; }
 }
 @media (max-width: 720px) {

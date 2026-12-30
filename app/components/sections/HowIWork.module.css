@@ -21,9 +21,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(#ffffff0c 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, #ffffff0c 1px, transparent 1px) center / 48px 48px;
+  background: var(--blueprint-grid);
   mask-image: radial-gradient(ellipse, black 15%, transparent 74%);
 }
 .heading { text-align: center; }
@@ -118,13 +116,15 @@
   to { opacity: .45; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .art[data-visible="false"] { opacity: 0; }
-  .art[data-visible="true"] > g { animation: guides .35s ease-out; }
-  .art[data-visible="true"] > path {
-    stroke-dasharray: 1;
-    animation: draw .48s ease-in-out backwards;
-  }
+.art[data-visible="false"] { opacity: 0; }
+.art[data-visible="true"] > g { animation: guides 1s ease-in-out; }
+.art[data-visible="true"] > path {
+  stroke-dasharray: 1;
+  animation: draw 1.25s cubic-bezier(.32, .12, .32, 1) backwards;
+}
+
+@media (min-width: 851px) and (min-height: 681px) {
+  .panel[data-active="false"] .art > * { animation: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 851px) and (min-height: 681px) {

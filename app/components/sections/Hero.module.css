@@ -9,29 +9,8 @@
   width: 100%;
   height: min(100svh, 71.111vw);
   overflow: hidden;
-  background: #0e0e0e;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-}
-
-/* Seam into About — both sections share #0e0e0e; this fade only
-   softens the home circuit artwork and the ghost outline so there is
-   no visible cut between the hero and the About section. */
-.home::after {
-  display: none; /* curtain edge: hard bottom edge, no seam fade */
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 3;
-  height: 22%;
-  background: linear-gradient(
-    to bottom,
-    rgba(14, 14, 14, 0) 0%,
-    rgba(14, 14, 14, 0.55) 55%,
-    #0e0e0e 100%
-  );
-  pointer-events: none;
+  background: var(--color-ink);
+  box-shadow: 0 10px 30px #0003;
 }
 
 /* "Portfolio" + "2027" composition */

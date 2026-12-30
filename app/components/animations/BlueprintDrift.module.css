@@ -1,67 +1,53 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
-  --travel: -6%;
-}
-
-/* Mirror the same transparent artwork at the two outer edges. */
-.backdrop::before,
-.backdrop::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 47.57%;
-  aspect-ratio: 685 / 1024;
-  /* Only the original SVG shapes pick up the moving highlight. */
-  mask: url("/Blueprint.svg") center / contain no-repeat;
-  background: linear-gradient(
-    165deg,
-    #dedede 40%,
-    #fff 50%,
-    #dedede 60%
-  ) 0 100% / 100% 260% no-repeat;
-  animation:
-    drift 6s ease-in-out -3s infinite alternate,
-    highlight 8s linear -2s infinite;
 }
 
 .backdrop::before {
-  left: 0;
-  scale: -1 1;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--blueprint-grid);
+  mask-image: radial-gradient(ellipse, black 15%, transparent 78%);
 }
 
-.backdrop::after {
-  right: 0;
-  animation-duration: 7s, 9s;
-  animation-delay: -10s, -6s;
+.pen, .phone {
+  composes: art from "./BlueprintStrokes.module.css";
+  display: none;
+  position: absolute;
+  width: min(34vw, 49svh, 600px);
+  fill: none;
+  stroke: #e4f3ee;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: .19;
 }
 
-@keyframes highlight {
-  from { background-position: 0 100%; }
-  to { background-position: 0 0; }
+.backdrop[data-visible="true"] > svg { display: block; }
+
+.pen {
+  top: 3%;
+  left: 3%;
+}
+
+.phone {
+  bottom: 3%;
+  right: 3%;
+}
+
+@media (orientation: portrait) {
+  .pen, .phone { width: min(65vw, 39svh); }
+  .pen { top: 10%; }
+  .phone { bottom: 8%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pen, .phone { animation: drift 7s ease-in-out infinite alternate; }
+  .phone { animation-direction: alternate-reverse; }
 }
 
 @keyframes drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(var(--travel)); }
-}
-
-@media (max-width: 639px) {
-  .backdrop::before,
-  .backdrop::after {
-    width: 66%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backdrop {
-    --travel: -3%;
-  }
-
-  .backdrop::before,
-  .backdrop::after {
-    animation-duration: 8s, 14s;
-  }
+  to { transform: translateY(1.5%); }
 }

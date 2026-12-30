@@ -158,6 +158,8 @@ export default function Navbar() {
     let filterObserver: IntersectionObserver | undefined;
     const filters = document.getElementById("album-filters");
     const observeSections = () => {
+      // A viewport resize can briefly report zero height.
+      if (window.innerHeight < 2) return;
       observer?.disconnect();
       filterObserver?.disconnect();
       // Keep the filter buttons accessible while they pass through the fixed dock.
@@ -165,7 +167,7 @@ export default function Navbar() {
         const { top, bottom } = dock.current.getBoundingClientRect();
         filterObserver = new IntersectionObserver(([entry]) => {
           setOverFilters(entry.isIntersecting);
-        }, { rootMargin: `${8 - top}px 0px ${bottom + 8 - window.innerHeight}px 0px` });
+        }, { rootMargin: `${Math.round(8 - top)}px 0px ${Math.round(bottom + 8 - window.innerHeight)}px 0px` });
         filterObserver.observe(filters);
       }
       const top = Math.floor(window.innerHeight * 0.4);
@@ -184,7 +186,7 @@ export default function Navbar() {
     window.addEventListener("resize", observeSections);
     return () => {
       window.removeEventListener("resize", observeSections);
-      observer.disconnect();
+      observer?.disconnect();
       filterObserver?.disconnect();
     };
   }, []);

@@ -6,8 +6,8 @@
   position: relative;
   z-index: 1;
   overflow: clip;
-  background: #0e0e0e;
-  padding: 0 clamp(20px, 3.5vw, 72px) clamp(64px, 6vw, 110px);
+  background: var(--color-ink);
+  padding: clamp(110px, 12vw, 150px) clamp(20px, 3.5vw, 72px) clamp(64px, 6vw, 110px);
 }
 
 .head::after {
@@ -20,9 +20,7 @@
   transform: translate(-50%, -50%);
   width: min(90vw, 1520px);
   height: clamp(290px, 28vw, 440px);
-  background:
-    linear-gradient(#ffffff0c 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, #ffffff0c 1px, transparent 1px) center / 48px 48px;
+  background: var(--blueprint-grid);
   mask-image: radial-gradient(ellipse, black 10%, transparent 76%);
 }
 
@@ -41,7 +39,6 @@
   width: min(100%, 1520px);
   aspect-ratio: 3 / 1;
   transform: translate(-50%, -55%);
-  --artwork: url("/images/projects-blueprint.svg");
   opacity: .15;
 }
 

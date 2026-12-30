@@ -14,6 +14,9 @@ export type Project = {
   | { mark: "layout" | "speech"; role: string }
 );
 
+const miro = { name: "Miro", icon: "/icons/miro.svg" };
+const affinity = { name: "Affinity", icon: "/icons/affinity.webp" };
+const figma = { name: "Figma", icon: "/icons/figma.png" };
 const sketch = { name: "Sketch", icon: "/icons/sketch.png" };
 const swiftui = { name: "SwiftUI", icon: "/icons/swiftui.png" };
 const metal = { name: "Metal", icon: "/icons/metal.png" };
@@ -31,6 +34,7 @@ export const projects = [
   {
     slug: "geowise",
     name: "GeoWise",
+    role: "Product Designer",
     cardAlt: "GeoWise land-use analysis map on a MacBook",
     icon: "/images/projects/geowise/icon.png",
     description:
@@ -44,6 +48,7 @@ export const projects = [
   {
     slug: "floratory",
     name: "Floratory",
+    role: "Product Designer",
     cardAlt: "Floratory plant parameters, Akee details and recommendations on three iPhones",
     icon: "/images/projects/floratory/icon.png",
     description:
@@ -55,6 +60,7 @@ export const projects = [
   {
     slug: "prevrare",
     name: "Prevare",
+    role: "Product Designer",
     cardAlt: "Prevare AR camera and saved scenes on two iPhones",
     icon: "/images/projects/prevrare/icon.png",
     description:
@@ -69,6 +75,7 @@ export const projects = [
   {
     slug: "luma",
     name: "Luma",
+    role: "Product Designer",
     cardAlt: "Luma colour analysis and outfit recommendations on two iPhones",
     icon: "/images/projects/luma/icon.png",
     description:
@@ -87,8 +94,8 @@ export const projects = [
     role: "Illustrator",
     icon: "/images/projects/enigma-bombe/drum-1.webp",
     cardAlt: "The three player interfaces in Enigma Bombe",
-    description: "A cooperative puzzle game for three players, built in two weeks and inspired by Allied codebreakers during World War II.",
-    tools: [],
+    description: "A multiplayer puzzle game inspired by World War II. Three players share clues to uncover the message hidden in a ciphertext.",
+    tools: [xcode, miro, affinity],
     gallery: [
       { src: "/images/projects/enigma-bombe/card.webp", alt: "The Cryptanalyst’s documents, the Bombe Operator’s drums and the Validator’s keyboard", width: 1188, height: 918 },
     ],
@@ -100,7 +107,7 @@ export const projects = [
     role: "iOS Developer",
     mark: "layout",
     description: "An iOS project exploring accessible SwiftUI interfaces, from flexible layouts and larger text to controls that stay in sync.",
-    tools: [swiftui, xcode],
+    tools: [miro, xcode, figma],
     gallery: [
       { src: "/images/projects/signalcentry/notes.webp", alt: "Challenge 3 board narrowing the learning goal to SwiftUI stacks, state and bindings", width: 792, height: 385 },
     ],
@@ -112,7 +119,7 @@ export const projects = [
     role: "Product Designer",
     mark: "speech",
     description: "An iPhone app for practicing short speeches. Pick a topic, set a timer and build an answer using the PREP method.",
-    tools: [],
+    tools: [miro, xcode, sketch],
     gallery: [
       { src: "/images/projects/prepwithme/notes.webp", alt: "Three reflection prompts and my sticky notes about asking for help", width: 2000, height: 685 },
     ],

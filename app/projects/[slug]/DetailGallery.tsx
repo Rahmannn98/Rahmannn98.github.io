@@ -11,7 +11,11 @@ import styles from "./gallery.module.css";
 
 const albumBatchSize = 8;
 
-type GalleryProps = StoryGallery & { note?: string; yearFor?: (src: string) => string };
+type GalleryProps = Omit<StoryGallery, "images"> & {
+  images: (StoryGallery["images"][number] & { caption?: string })[];
+  note?: string;
+  yearFor?: (src: string) => string;
+};
 
 export default function DetailGallery({ images, caption, layout, videos, note, yearFor }: GalleryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -47,7 +51,7 @@ export default function DetailGallery({ images, caption, layout, videos, note, y
               <span className={styles.stamp}>{yearFor?.(image.src) ?? "—"}</span>
               <Maximize2 size={24} aria-hidden="true" />
             </span>
-            <span className={styles.legend}>{image.alt || "Untitled"}</span>
+            <span className={styles.legend}>{image.caption || image.alt || "Untitled"}</span>
           </>
         ) : (
           <>
@@ -131,7 +135,7 @@ export default function DetailGallery({ images, caption, layout, videos, note, y
         <a href={current.src} target="_blank" rel="noreferrer" aria-label="Open full size image in a new tab">
           <Image src={current.src} width={current.width} height={current.height} alt={current.alt} />
         </a>
-        <p>{current.alt}</p>
+        <p>{current.caption ?? current.alt}</p>
       </dialog>
     </figure>
   );

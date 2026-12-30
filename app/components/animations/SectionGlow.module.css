@@ -1,0 +1,61 @@
+.glow {
+  --light: 15%;
+  --line: 80%;
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(140px, 12vw, 180px);
+  pointer-events: none;
+  overflow: clip;
+}
+
+.glow[data-intensity="soft"] { --light: 12%; --line: 62%; }
+.glow[data-intensity="strong"] { --light: 18%; --line: 100%; }
+
+.glow::before, .glow::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  margin-inline: auto;
+  transform-origin: center top;
+}
+
+.glow::before {
+  width: 55%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-mint) 32% 68%, transparent);
+  opacity: var(--line);
+}
+
+.glow::after {
+  width: 85%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 30% 24% at 50% 0, var(--color-mint), transparent),
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--color-mint), transparent);
+  opacity: var(--light);
+}
+
+@media (max-width: 760px) {
+  .glow { --light: 12%; height: clamp(80px, 20vw, 110px); }
+  .glow[data-intensity="soft"] { --light: 10%; }
+  .glow[data-intensity="strong"] { --light: 14%; }
+  .glow::before { width: 75%; height: 1px; }
+  .glow::after { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow[data-visible="false"]::before, .glow[data-visible="false"]::after { opacity: 0; }
+  .glow[data-visible="true"]::before { animation: expand .9s cubic-bezier(.25, .6, .25, 1); }
+  .glow[data-visible="true"]::after { animation: illuminate 1.4s cubic-bezier(.25, .6, .25, 1); }
+}
+
+@keyframes expand {
+  from { transform: scaleX(.01); opacity: 0; }
+  14% { opacity: var(--line); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes illuminate {
+  from { transform: scale(.08, .12); opacity: 0; }
+  to { transform: scale(1); }
+}

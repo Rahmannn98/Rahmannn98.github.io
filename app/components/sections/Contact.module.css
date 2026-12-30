@@ -2,7 +2,7 @@
   position: relative;
   overflow: clip;
   isolation: isolate;
-  background: #080a09;
+  background: var(--color-ink);
   container-type: inline-size;
   --bottom-gap: max(26px, env(safe-area-inset-bottom));
 }
@@ -27,14 +27,12 @@
 
 .stage::before {
   background:
-    radial-gradient(ellipse 35% 40% at 42% 53%, #00eda322, transparent),
-    radial-gradient(ellipse 26% 35% at 63% 50%, #2aabce17, transparent);
+    radial-gradient(ellipse 35% 40% at 42% 53%, #00f2a31a, transparent),
+    radial-gradient(ellipse 26% 35% at 63% 50%, #2aabce10, transparent);
 }
 
 .stage::after {
-  background:
-    linear-gradient(#ffffff0b 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, #ffffff0b 1px, transparent 1px) center / 48px 48px;
+  background: var(--blueprint-grid);
   mask-image: radial-gradient(ellipse, #000 10%, transparent 73%);
 }
 
@@ -104,7 +102,6 @@
   width: min(99vw, 1620px);
   aspect-ratio: 1440 / 420;
   transform: translate(-50%, -50%);
-  --artwork: url("/images/contact-blueprint.svg");
   opacity: .15;
   mask-image: linear-gradient(90deg, black 10%, transparent 26% 74%, black 90%);
   pointer-events: none;
@@ -165,7 +162,7 @@
   font-size: .8rem;
   line-height: 44px;
   letter-spacing: .04em;
-  text-shadow: 0 1px 5px #000, 0 0 12px #080a09;
+  text-shadow: 0 1px 5px #000, 0 0 12px var(--color-ink);
 }
 
 @media (max-width: 720px) {
@@ -182,14 +179,16 @@
 
 .contact[data-playing="true"] .track { animation: drift 30s linear infinite; }
 .contact[data-playing="true"] .stage::before { animation: glow 8s ease-in-out infinite alternate; }
-.contact[data-playing="true"] .wordmark {
+.wordmark[data-visible="true"] {
   animation: shine 6s ease-in-out infinite, rise 1s cubic-bezier(.2,.8,.25,1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Override Motion's inline transform without changing the initial markup. */
+  .stage { transform: none !important; }
   .contact[data-playing="true"] .track { animation-duration: 75s; }
   .contact[data-playing="true"] .stage::before { animation: none; }
-  .contact[data-playing="true"] .wordmark { animation: shine 12s ease-in-out infinite; }
+  .wordmark[data-visible="true"] { animation: shine 12s ease-in-out infinite; }
 }
 
 @keyframes rise { from { transform: translateY(25%); } to { transform: translateY(0); } }

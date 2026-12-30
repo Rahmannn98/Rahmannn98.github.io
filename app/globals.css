@@ -4,11 +4,26 @@
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-getai), "DT Getai Grotesk Display", ui-sans-serif, sans-serif;
   --color-mint: #00f2a3;
-  --color-ink: #0e0e0e;
+}
+
+/* Shared canvas and surfaces for the portfolio and detail pages. */
+:root {
+  --color-ink: #0A0A0A;
+  --surface-card: #111111;
+  --surface-raised: #181818;
+  --grid-line: #ffffff0a;
+  --blueprint-grid:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) center / 48px 48px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 48px 48px;
 }
 
 html {
   /* Framer Motion measures ProjectStack against the document scroll root. */
   position: relative;
-  background: #0e0e0e;
+}
+
+html,
+body,
+main {
+  background-color: var(--color-ink);
 }
