@@ -113,7 +113,86 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .items { gap: 4px; }
-  .item { max-width: calc((100vw - 58px) / 6); max-height: 44px; }
+  .item { max-width: 42px; max-height: 42px; }
 }
+
+.more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  height: 42px;
+  padding: 0 .45rem 0 1rem;
+  color: #ddd;
+  font-size: .9rem;
+  cursor: pointer;
+  border-radius: 99px;
+}
+.more::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  height: 21px;
+  width: 1px;
+  background: #ffffff36;
+}
+.more:is(:hover, [aria-expanded="true"], [data-active="true"]) { color: var(--color-mint); }
+.more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  translate: -50% 0;
+  width: min(92vw, 840px);
+  max-height: calc(100dvh - 148px);
+  overflow-y: auto;
+  padding: 12px;
+  gap: 12px;
+  border-radius: 24px;
+  border: 1px solid #ffffff24;
+  background: #151716fa;
+  box-shadow: 0 18px 55px #0009;
+}
+.panel:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.15rem;
+  min-height: 196px;
+  background: #101212;
+}
+.panel img { z-index: -2; object-fit: cover; }
+.panel a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#0001, #090c0b44 30%, #080b0afe);
+}
+.panel strong { font-size: 1rem; font-weight: 600; }
+.panel span { font-size: .8rem; color: #dadada; margin-top: .25rem; }
+.panel a:is(:hover, [aria-current]) { box-shadow: inset 0 0 0 1px #00f2a38c; color: var(--color-mint); }
+.more:focus-visible, .panel a:focus-visible { outline: 2px solid var(--color-mint); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .panel:not([hidden]) { grid-template-columns: 1fr; }
+  .panel { width: min(92vw, 400px); padding: 9px; gap: 8px; }
+  .panel a { min-height: 90px; padding: .8rem .6rem .8rem 104px; justify-content: center; }
+  .panel a img { max-width: 94px; }
+  .panel a::before { background: linear-gradient(90deg, transparent 55px, #101212 94px); }
+  .panel span { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .more svg, .panel img { transition: transform .25s ease; }
+  .panel a:hover img { transform: scale(1.045); }
+  .panel:not([hidden]) { animation: reveal .18s ease-out; }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(-8px); } }

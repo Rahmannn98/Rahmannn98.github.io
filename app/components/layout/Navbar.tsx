@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import * as React from "react";
 import {
   motion,
@@ -11,17 +12,23 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { Home, User, Route, FolderKanban, Images, Send } from "lucide-react";
+import { Home, User, ChevronDown, FolderKanban, Send } from "lucide-react";
 import styles from "./Navbar.module.css";
 
-const navigationItems = [
+const primaryItems = [
   { label: "Home", href: "#home", id: "home", icon: Home },
   { label: "About Me", href: "#about", id: "about", icon: User },
-  { label: "How I Got Here", href: "#journey", id: "journey", icon: Route },
   { label: "Projects", href: "#projects", id: "projects", icon: FolderKanban },
-  { label: "Photo Album", href: "#album", id: "album", icon: Images },
   { label: "Contact", href: "#contact", id: "contact", icon: Send },
 ];
+
+const moreItems = [
+  { label: "How I Got Here", href: "#journey", id: "journey", description: "From Bali to Jakarta", photo: "arrival" },
+  { label: "How I Work", href: "#work", id: "work", description: "My design process in five steps", photo: "academy-1-4" },
+  { label: "Photo Album", href: "#album", id: "album", description: "Snapshots from 2022 to 2026", photo: "selfie" },
+];
+
+const navigationItems = [...primaryItems, ...moreItems];
 
 const SHOW_TOP_THRESHOLD = 40;
 const SCROLL_IDLE_DELAY_MS = 500;
@@ -50,7 +57,7 @@ const containerVariants: Variants = {
 };
 
 type DockItemProps = {
-  item: (typeof navigationItems)[number];
+  item: (typeof primaryItems)[number];
   mouseX: MotionValue<number>;
   isActive: boolean;
   isVisible: boolean;
@@ -93,16 +100,40 @@ function DockItem({ item, mouseX, isActive, isVisible, onSelect }: DockItemProps
 }
 
 /**
- * Icon-only Dock navigation (adapted from 21st.dev "@ruixen.ui/components/dock")
+ * Dock navigation (adapted from 21st.dev "@ruixen.ui/components/dock")
  * that hides while scrolling down and reappears when staying on a section.
  */
 export default function Navbar() {
   const dock = React.useRef<HTMLElement>(null);
   const [showDock, setVisible] = React.useState(true);
   const [overFilters, setOverFilters] = React.useState(false);
-  const isVisible = showDock && !overFilters;
+  const [open, setOpen] = React.useState(false);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const isVisible = open || (showDock && !overFilters);
   const [activeId, setActiveId] = React.useState("home");
+  const moreActive = moreItems.some(item => item.id === activeId);
   const mouseX = useMotionValue(Infinity);
+
+  React.useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent | FocusEvent) {
+      if (event.target instanceof Node && !dock.current?.contains(event.target)) setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
   const { scrollY } = useScroll();
   const lastScrollY = React.useRef(0);
   const idleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -202,6 +233,8 @@ export default function Navbar() {
     id: string,
     event: React.MouseEvent<HTMLAnchorElement>
   ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    setOpen(false);
     setActiveId(id);
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
@@ -240,7 +273,7 @@ export default function Navbar() {
         animate={isVisible ? "visible" : "hidden"}
         variants={containerVariants}
         onMouseMove={(event) => {
-          if (isVisible) mouseX.set(event.pageX);
+          if (isVisible && !open) mouseX.set(event.pageX);
         }}
         onMouseLeave={() => mouseX.set(Infinity)}
         aria-label="Main navigation"
@@ -249,7 +282,7 @@ export default function Navbar() {
         className={isVisible ? styles.bar : `${styles.bar} ${styles.isHidden}`}
       >
         <div className={styles.items}>
-          {navigationItems.map((item) => (
+          {primaryItems.map((item) => (
             <DockItem
               key={item.id}
               item={item}
@@ -258,6 +291,33 @@ export default function Navbar() {
               isVisible={isVisible}
               onSelect={handleSelect}
             />
+          ))}
+          <button
+            ref={trigger}
+            type="button"
+            className={styles.more}
+            aria-expanded={open}
+            aria-controls="more-sections"
+            data-active={moreActive}
+            onClick={() => {
+              mouseX.set(Infinity);
+              setOpen(value => !value);
+            }}
+          >
+            More <ChevronDown size={15} aria-hidden />
+            {moreActive && <span className={styles.dot} aria-hidden />}
+          </button>
+        </div>
+        <div id="more-sections" hidden={!open} className={styles.panel}>
+          {moreItems.map(item => (
+            <a key={item.id} href={item.href}
+              aria-current={activeId === item.id ? "location" : undefined}
+              aria-label={item.label}
+              onClick={event => handleSelect(item.id, event)}>
+              <Image src={`/images/album/thumb/${item.photo}.webp`} alt="" fill />
+              <strong>{item.label}</strong>
+              <span>{item.description}</span>
+            </a>
           ))}
         </div>
       </motion.nav>

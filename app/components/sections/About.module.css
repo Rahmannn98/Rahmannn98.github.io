@@ -33,7 +33,7 @@
 }
 
 .header::before,
-.header::after {
+.blueprint {
   content: "";
   position: absolute;
   top: 50%;
@@ -52,15 +52,15 @@
   mask-image: radial-gradient(ellipse, black 10%, transparent 76%);
 }
 
-.header::after {
+.blueprint {
   aspect-ratio: 3 / 1;
-  background: url("/images/about-blueprint.svg") center / contain no-repeat;
+  --artwork: url("/images/about-blueprint.svg");
   opacity: .15;
   translate: -50% -60%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .header::after {
+  .blueprint {
     animation: blueprintTurn 22s ease-in-out -11s infinite alternate;
   }
 }
@@ -266,7 +266,7 @@
     margin: 20px 0 0;
   }
 
-  .header::after {
+  .blueprint {
     width: 100%;
     translate: -50% -56%;
     opacity: .12;

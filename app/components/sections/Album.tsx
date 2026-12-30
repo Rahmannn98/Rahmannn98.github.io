@@ -1,3 +1,4 @@
+import BlueprintDrawing from "../animations/BlueprintDrawing";
 import { Images } from "lucide-react";
 import { stories } from "@/app/data/stories";
 import AlbumFilter from "./AlbumFilter";
@@ -12,6 +13,7 @@ export default function Album() {
   return (
     <section id="album" aria-labelledby="album-title" className={styles.album}>
       <header className={styles.header}>
+        <BlueprintDrawing name="album" className={styles.blueprint} />
         <span className={styles.icon}><Images size={24} strokeWidth={1.5} aria-hidden /></span>
         <h2 id="album-title">Photo Album</h2>
         <p>From campus life to the Academy and beyond</p>

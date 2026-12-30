@@ -32,7 +32,7 @@
   margin-bottom: clamp(48px, 9vw, 148px);
 }
 
-.head::before {
+.blueprint {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -41,11 +41,11 @@
   width: min(100%, 1520px);
   aspect-ratio: 3 / 1;
   transform: translate(-50%, -55%);
-  background: url("/images/projects-blueprint.svg") center / contain no-repeat;
+  --artwork: url("/images/projects-blueprint.svg");
   opacity: .15;
 }
 
-.head > * { position: relative; }
+.head > :not(.blueprint) { position: relative; }
 .title {
   margin: 0;
   font-family: var(--font-poppins), sans-serif;
@@ -75,7 +75,7 @@
 }
 
 @media (max-width: 1023px) {
-  .head::before {
+  .blueprint {
     width: 100vw;
     opacity: .12;
     mask-image: linear-gradient(90deg, black 10%, transparent 30% 70%, black 90%);
@@ -92,7 +92,7 @@
 }
 
 @media (max-width: 640px) {
-  .head::before {
+  .blueprint {
     top: 0;
     transform: translate(-50%, -50%) translateY(-50px);
     mask-image: linear-gradient(to bottom, black 55%, transparent 91%);

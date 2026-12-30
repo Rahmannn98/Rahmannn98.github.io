@@ -1,3 +1,4 @@
+import BlueprintDrawing from "../animations/BlueprintDrawing";
 import Image from "next/image";
 import ArrowLink from "../ui/ArrowLink";
 import LampTransition from "../animations/LampTransition";
@@ -22,6 +23,7 @@ export default function About() {
           <LampTransition overlay />
 
           <div className={styles.header}>
+            <BlueprintDrawing name="about" className={styles.blueprint} />
             <h2 id="about-title" className={styles.title}>
               About <span className={styles.titleAccent}>Me</span>
             </h2>

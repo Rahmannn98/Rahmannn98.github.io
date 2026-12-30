@@ -1,3 +1,4 @@
+import BlueprintDrawing from "../animations/BlueprintDrawing";
 import { projects } from "@/app/data/projects";
 import LampTransition from "../animations/LampTransition";
 import ProjectCard from "../ui/ProjectCard";
@@ -10,6 +11,7 @@ export default function Projects() {
       <LampTransition color="#00f2a3" />
 
       <div className={styles.head}>
+        <BlueprintDrawing name="projects" className={styles.blueprint} />
         <h2 id="projects-title" className={styles.title}>
           Selected <span className={styles.titleAccent}>Projects</span>
         </h2>

@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Maximize2, X } from "lucide-react";
 import type { StoryGallery } from "@/app/data/stories";
 import PhotoCarousel from "./PhotoCarousel";
 import ProjectVideo from "./ProjectVideo";
 import styles from "./gallery.module.css";
+
+const albumBatchSize = 8;
 
 type GalleryProps = StoryGallery & { note?: string; yearFor?: (src: string) => string };
 
@@ -14,6 +16,9 @@ export default function DetailGallery({ images, caption, layout, videos, note, y
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const current = images[index];
+  const [batches, setBatches] = useState(1);
+  const remaining = images.length - batches * albumBatchSize;
+  const album = useRef<HTMLDivElement>(null);
 
   function openImage(i: number) {
     setIndex(i);
@@ -24,40 +29,79 @@ export default function DetailGallery({ images, caption, layout, videos, note, y
     setIndex((i) => (i + delta + images.length) % images.length);
   }
 
+  function renderImage(image: GalleryProps["images"][number], i: number) {
+    return (
+      <button
+        type="button"
+        key={image.src}
+        className={image.height > image.width ? styles.portrait : undefined}
+        aria-label={`Enlarge ${image.alt}`}
+        aria-haspopup="dialog"
+        onClick={() => openImage(i)}
+      >
+        {layout === "album" ? (
+          <>
+            <span className={styles.print}>
+              <Image src={image.thumbnail ?? image.src} width={image.width} height={image.height} alt={image.alt} />
+              <span className={styles.stamp}>{yearFor?.(image.src) ?? "—"}</span>
+              <Maximize2 size={24} aria-hidden="true" />
+            </span>
+            <span className={styles.legend}>{image.alt || "Untitled"}</span>
+          </>
+        ) : (
+          <>
+            <Image src={image.thumbnail ?? image.src} width={image.width} height={image.height} alt={image.alt} />
+            <Maximize2 size={24} aria-hidden="true" />
+          </>
+        )}
+      </button>
+    );
+  }
+
+  function changeBatches(next: number) {
+    setBatches(next);
+    // Focus the first newly revealed photo, or the first photo after collapsing.
+    requestAnimationFrame(() => {
+      album.current?.querySelectorAll("button")[(next - 1) * albumBatchSize]?.focus();
+    });
+  }
+
   return (
     <figure className={styles.figure}>
       {layout === "carousel" ? (
         <PhotoCarousel images={images} caption={caption} onOpen={openImage} />
+      ) : layout === "album" ? (
+        <>
+          <div ref={album}>
+            {Array.from({ length: batches }, (_, batch) => {
+              const start = batch * albumBatchSize;
+              return (
+                <div key={batch} className={styles.album}>
+                  {batch === 0 && note && <aside className={styles.note}>{note}</aside>}
+                  {images.slice(start, start + albumBatchSize).map((image, i) => renderImage(image, start + i))}
+                </div>
+              );
+            })}
+          </div>
+          {images.length > albumBatchSize && (
+            <div className={styles.albumControls}>
+              {remaining > 0 && (
+                <button type="button" onClick={() => changeBatches(batches + 1)}>
+                  Show more ({remaining} left) <ChevronDown size={17} aria-hidden />
+                </button>
+              )}
+              {batches > 1 && (
+                <button type="button" onClick={() => changeBatches(1)}>
+                  Show less <ChevronUp size={17} aria-hidden />
+                </button>
+              )}
+            </div>
+          )}
+        </>
       ) : (
         <div className={styles[layout ?? (images.length > 2 ? "cards" : "pair")]}>
-          {note && <aside className={styles.note}>{note}</aside>}
           {videos?.map((video) => <ProjectVideo key={video.src} {...video} />)}
-          {images.map((image, i) => (
-            <button
-              type="button"
-              key={image.src}
-              className={image.height > image.width ? styles.portrait : undefined}
-              aria-label={`Enlarge ${image.alt}`}
-              aria-haspopup="dialog"
-              onClick={() => openImage(i)}
-            >
-              {layout === "album" ? (
-                <>
-                  <span className={styles.print}>
-                    <Image src={image.thumbnail ?? image.src} width={image.width} height={image.height} alt={image.alt} />
-                    <span className={styles.stamp}>{yearFor?.(image.src) ?? "—"}</span>
-                    <Maximize2 size={24} aria-hidden="true" />
-                  </span>
-                  <span className={styles.legend}>{image.alt || "Untitled"}</span>
-                </>
-              ) : (
-                <>
-                  <Image src={image.thumbnail ?? image.src} width={image.width} height={image.height} alt={image.alt} />
-                  <Maximize2 size={24} aria-hidden="true" />
-                </>
-              )}
-            </button>
-          ))}
+          {images.map(renderImage)}
         </div>
       )}
       <figcaption className={layout === "album" ? "sr-only" : undefined}>{caption}</figcaption>

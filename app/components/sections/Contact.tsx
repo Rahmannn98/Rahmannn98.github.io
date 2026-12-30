@@ -1,3 +1,4 @@
+import BlueprintDrawing from "../animations/BlueprintDrawing";
 import { ArrowUpRight, Globe, Mail } from "lucide-react";
 import { linkedinUrl } from "@/app/data/profile";
 import { jakarta } from "@/app/fonts/jakarta";
@@ -36,7 +37,10 @@ export default function Contact() {
         Let’s work together
         <span aria-hidden><span>✳</span> Let’s work together</span>
       </p>
-      <p className={styles.copy}>Have a project in mind?<br />Let’s talk about how we can collaborate.</p>
+      <p className={styles.copy}>
+        <BlueprintDrawing name="contact" className={styles.blueprint} />
+        Have a project in mind?<br />Let’s talk about how we can collaborate.
+      </p>
       <a className={styles.primary} href={linkedinUrl} target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden>
           <rect width="24" height="24" rx="2.5" fill="#0a76ad" />
