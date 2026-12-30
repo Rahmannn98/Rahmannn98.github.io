@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { StoryGallery } from "@/app/data/stories";
+import Button from "@/app/components/ui/Button";
 import styles from "./gallery.module.css";
 
 type Props = Pick<StoryGallery, "images" | "caption"> & { onOpen: (index: number) => void };
@@ -37,10 +38,10 @@ export default function PhotoCarousel({ images, caption, onOpen }: Props) {
           ))}
         </div>
         <span className={styles.count} aria-live="polite">{slide + 1} / {images.length}</span>
-        <button className={styles.prev} type="button" aria-label="Previous slide" disabled={slide === 0}
-          onClick={() => goTo(slide - 1)}><ChevronLeft size={20} /></button>
-        <button className={styles.next} type="button" aria-label="Next slide" disabled={slide === images.length - 1}
-          onClick={() => goTo(slide + 1)}><ChevronRight size={20} /></button>
+        <Button variant="icon" className={styles.prev} aria-label="Previous slide" disabled={slide === 0}
+          onClick={() => goTo(slide - 1)}><ChevronLeft size={20} /></Button>
+        <Button variant="icon" className={styles.next} aria-label="Next slide" disabled={slide === images.length - 1}
+          onClick={() => goTo(slide + 1)}><ChevronRight size={20} /></Button>
       </div>
       <div className={styles.dots}>
         {images.map((image, i) => (

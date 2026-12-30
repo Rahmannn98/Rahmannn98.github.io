@@ -60,39 +60,33 @@
 .pill {
   position: absolute;
   height: 44px;
-  border-radius: 99px;
+  border-radius: var(--button-radius);
   background: var(--color-mint);
   box-shadow: 0 0 26px #00f2a329;
   pointer-events: none;
 }
 .ruler button {
-  width: 44px;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #a8afac;
-  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: 600 .9rem ui-monospace, monospace;
 }
 .ruler button:first-of-type { margin-left: -22px; }
 .ruler button:last-of-type { margin-right: -22px; }
-.ruler button span {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border-radius: 50%;
-  background: #171a19;
-  border: 1px solid #ffffff30;
-  font: 600 .9rem ui-monospace, monospace;
+.ruler strong {
+  position: absolute;
+  top: calc(100% + 12px);
+  color: #a8afac;
+  white-space: nowrap;
+  font: 500 .93rem var(--font-poppins), sans-serif;
 }
-.ruler strong { font-weight: 500; white-space: nowrap; font-size: .93rem; }
-.ruler button[aria-current] span { background: transparent; color: #0b1813; border-color: transparent; }
-.ruler button[aria-current] strong, .ruler button:hover strong { color: var(--color-mint); }
-.ruler button:focus-visible { outline: none; }
-.ruler button:focus-visible span, .panel a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.ruler button[aria-current="step"] {
+  background: var(--color-mint);
+  color: #0b1813;
+  border-color: transparent;
+}
+.ruler button:is([aria-current], :hover, :focus-visible) strong { color: var(--color-mint); }
 .panels { display: grid; width: min(100%, 960px); }
 .panel {
   grid-area: 1 / 1;
@@ -111,8 +105,7 @@
 }
 .index { color: var(--color-mint); font: .8rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .09em; }
 .panel h3 { margin: .65rem 0 .9rem; font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.04em; font-weight: 600; }
-.panel a { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-mint); margin-top: 1rem; font-weight: 600; }
-.panel a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.panel a { margin-top: 1rem; font-weight: 600; }
 
 @keyframes draw {
   from { stroke-dashoffset: 1; opacity: 0; }
@@ -137,8 +130,6 @@
 @media (prefers-reduced-motion: no-preference) and (min-width: 851px) and (min-height: 681px) {
   .pill { transition: left .42s .09s, right .42s; }
   .pill[data-backwards="true"] { transition-delay: 0s, .09s; }
-  .ruler button span { transition: background-color .2s, color .2s; }
-  .ruler button[aria-current] span { transition-delay: .18s; }
   .ruler strong { transition: color .25s; }
   .panel[data-active="false"] .art > * { animation: none; }
 }

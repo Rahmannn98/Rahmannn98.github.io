@@ -4,6 +4,7 @@ import { useState } from "react";
 import { academyPartOne, academyPartTwo, albumYear, photos } from "@/app/data/album";
 import type { ProjectImage } from "@/app/data/projects";
 import DetailGallery from "@/app/projects/[slug]/DetailGallery";
+import Button from "@/app/components/ui/Button";
 import styles from "./Album.module.css";
 
 const notes: Record<string, string> = {
@@ -33,12 +34,12 @@ export default function AlbumFilter({ projects }: { projects: ProjectImage[] }) 
     <>
       <div id="album-filters" className={styles.filters} role="group" aria-label="Filter photos by year">
         {labels.map((label) => (
-          <button key={label} type="button" aria-pressed={active === label} onClick={(event) => {
+          <Button key={label} variant="selectable" aria-pressed={active === label} onClick={(event) => {
             setActive(label);
             event.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
           }}>
             {label}
-          </button>
+          </Button>
         ))}
       </div>
       <DetailGallery key={active} layout="album" images={filtered} caption={active} note={notes[active]} yearFor={albumYear} />

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Maximize2, X } from "luc
 import type { StoryGallery } from "@/app/data/stories";
 import PhotoCarousel from "./PhotoCarousel";
 import ProjectVideo from "./ProjectVideo";
+import Button from "@/app/components/ui/Button";
 import styles from "./gallery.module.css";
 
 const albumBatchSize = 8;
@@ -86,14 +87,14 @@ export default function DetailGallery({ images, caption, layout, videos, note, y
           {images.length > albumBatchSize && (
             <div className={styles.albumControls}>
               {remaining > 0 && (
-                <button type="button" onClick={() => changeBatches(batches + 1)}>
+                <Button onClick={() => changeBatches(batches + 1)}>
                   Show more ({remaining} left) <ChevronDown size={17} aria-hidden />
-                </button>
+                </Button>
               )}
               {batches > 1 && (
-                <button type="button" onClick={() => changeBatches(1)}>
+                <Button data-collapse onClick={() => changeBatches(1)}>
                   Show less <ChevronUp size={17} aria-hidden />
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -120,12 +121,12 @@ export default function DetailGallery({ images, caption, layout, videos, note, y
         <div className={styles.toolbar}>
           {images.length > 1 && (
             <>
-              <button type="button" aria-label="Previous image" onClick={() => move(-1)}><ArrowLeft /></button>
+              <Button variant="icon" aria-label="Previous image" onClick={() => move(-1)}><ArrowLeft /></Button>
               <span aria-live="polite">{index + 1} / {images.length}</span>
-              <button type="button" aria-label="Next image" onClick={() => move(1)}><ArrowRight /></button>
+              <Button variant="icon" aria-label="Next image" onClick={() => move(1)}><ArrowRight /></Button>
             </>
           )}
-          <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X /></button>
+          <Button variant="icon" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X /></Button>
         </div>
         <a href={current.src} target="_blank" rel="noreferrer" aria-label="Open full size image in a new tab">
           <Image src={current.src} width={current.width} height={current.height} alt={current.alt} />

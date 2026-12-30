@@ -4,7 +4,7 @@
 }
 
 .hero span, .caption { color: #adbbb6; font-size: .925rem; }
-.nextLink:hover { color: var(--color-mint); }
+.nextLink { font-size: .9rem; font-weight: 600; }
 
 .hero, .prose, .next {
   max-width: 700px;
@@ -95,6 +95,7 @@
 
 .website { margin-top: 1.5rem; }
 .website figcaption {
+  align-items: center;
   display: flex;
   justify-content: space-between;
   gap: .5rem;
@@ -103,8 +104,7 @@
   color: #adbbb6;
   margin-bottom: .75rem;
 }
-.website a { color: var(--color-mint); font-weight: 700; }
-.website a:hover { text-decoration: underline; }
+.website a { font-weight: 650; }
 .website div {
   max-height: min(70svh, 620px);
   overflow-y: auto;
@@ -213,13 +213,17 @@
     width: 100%;
     appearance: none;
     text-overflow: ellipsis;
-    padding: .75rem 1.4rem .75rem .3rem;
+    padding: .75rem 1.85rem .75rem .65rem;
+    background: var(--button-surface);
+    border: 1px solid #ffffff20;
+    border-radius: var(--button-radius);
+    box-shadow: var(--button-shadow);
     text-align: right;
     cursor: pointer;
     font-weight: 600;
   }
   .sectionPicker option { background: var(--color-ink); color: white; }
-  .sectionPicker svg { position: absolute; right: 0; pointer-events: none; }
+  .sectionPicker svg { position: absolute; right: .5rem; pointer-events: none; }
   .caseBody .prose section[id], .caseBody article { scroll-margin-top: 5.5rem; }
 }
 @media (max-width: 720px) {

@@ -1,0 +1,68 @@
+/* Native buttons and links share the same surface without changing their semantics. */
+:root {
+  --button-surface: linear-gradient(#242424, #171717);
+  --button-shadow: inset 0 1px #ffffff08, 0 2px 4px #0003;
+  --button-radius: 14px;
+  --button-selected: linear-gradient(#20352e, #15221e);
+  --button-timing: .2s cubic-bezier(.2,.8,.25,1);
+}
+
+:where([data-button]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 44px;
+  padding: .65em 1.1em;
+  border: 1px solid var(--button-border, #ffffff20);
+  border-radius: var(--button-radius);
+  background: var(--button-surface);
+  box-shadow: var(--button-shadow);
+  color: #ededed;
+  text-decoration: none;
+  line-height: 1.3;
+  cursor: pointer;
+}
+[data-button="icon"] {
+  width: 44px;
+  padding: 0;
+  border-radius: 12px;
+}
+[data-button="primary"] { color: white; font-weight: 700; }
+[data-button="selectable"][aria-pressed="true"] {
+  color: var(--color-mint);
+  background: var(--button-selected);
+  border-color: #00f2a364;
+}
+[data-button]:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 3px;
+}
+[data-button]:disabled { opacity: .4; cursor: default; }
+[data-button]:not(:disabled):is(:hover, :focus-visible) {
+  color: #111;
+  border-color: white;
+  background: white;
+}
+:is([data-button="selectable"], [data-accent="mint"]):not(:disabled):is(:hover, :focus-visible) {
+  color: var(--color-mint);
+  border-color: #00f2a387;
+  background: var(--button-selected);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-button] {
+    transition: translate var(--button-timing), scale var(--button-timing),
+      border-color var(--button-timing), box-shadow var(--button-timing);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-button]:not(:disabled):hover {
+      translate: 0 -2px;
+      scale: 1.04;
+      box-shadow: 0 5px 14px #0004;
+    }
+  }
+  [data-button]:not(:disabled):active {
+    translate: 0 0;
+    scale: .96;
+  }
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Button from "@/app/components/ui/Button";
 import styles from "./HowIWork.module.css";
 
 const steps = [
@@ -121,11 +122,11 @@ export default function HowIWork() {
           <span className={styles.pill} aria-hidden data-backwards={backwards}
             style={{ left: `calc(${position}% - 22px)`, right: `calc(${100 - position}% - 22px)` }} />
           {steps.map(({ label }, index) => (
-            <button key={label} type="button" aria-current={active === index ? "step" : undefined}
+            <Button key={label} variant="selectable" aria-current={active === index ? "step" : undefined}
               onClick={() => goTo(index)}>
               <span>0{index + 1}</span>
               <strong>{label}</strong>
-            </button>
+            </Button>
           ))}
         </div>
         <ol className={styles.panels} aria-live="polite">
@@ -136,7 +137,7 @@ export default function HowIWork() {
                 <span className={styles.index}>0{index + 1} / {label}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                {index === last && <Link href="/projects/geowise/">Explore GeoWise <ArrowUpRight size={17} aria-hidden /></Link>}
+                {index === last && <Link data-button="secondary" href="/projects/geowise/">Explore GeoWise <ArrowUpRight size={17} aria-hidden /></Link>}
               </div>
             </li>
           ))}

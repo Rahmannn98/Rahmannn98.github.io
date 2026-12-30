@@ -4,15 +4,11 @@ import Image from "next/image";
 import * as React from "react";
 import {
   motion,
-  useMotionValue,
   useMotionValueEvent,
   useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
   type Variants,
 } from "framer-motion";
-import { Home, User, ChevronDown, FolderKanban, Send } from "lucide-react";
+import { Home, User, Ellipsis, X, FolderKanban, Send } from "lucide-react";
 import styles from "./Navbar.module.css";
 
 const primaryItems = [
@@ -32,6 +28,19 @@ const navigationItems = [...primaryItems, ...moreItems];
 
 const SHOW_TOP_THRESHOLD = 40;
 const SCROLL_IDLE_DELAY_MS = 500;
+
+function magnifyDock(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch") return;
+  const bar = event.currentTarget;
+  const bounds = bar.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) * bar.offsetWidth / bounds.width - bar.clientLeft;
+  // Use layout coordinates so scaling a button never shifts its own target.
+  bar.querySelectorAll<HTMLElement>(`.${styles.item}`).forEach(item => {
+    const distance = Math.abs(x - item.offsetLeft - item.offsetWidth / 2);
+    const proximity = (1 + Math.cos(Math.PI * Math.min(distance / 128, 1))) / 2;
+    item.style.setProperty("--proximity", String(proximity));
+  });
+}
 
 const containerVariants: Variants = {
   visible: {
@@ -56,53 +65,6 @@ const containerVariants: Variants = {
   },
 };
 
-type DockItemProps = {
-  item: (typeof primaryItems)[number];
-  mouseX: MotionValue<number>;
-  isActive: boolean;
-  isVisible: boolean;
-  onSelect: (id: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
-};
-
-function DockItem({ item, mouseX, isActive, isVisible, onSelect }: DockItemProps) {
-  const ref = React.useRef<HTMLAnchorElement>(null);
-
-  const distance = useTransform(mouseX, (val) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-    return val - bounds.x - bounds.width / 2;
-  });
-
-  const sizeSync = useTransform(distance, [-110, 0, 110], [42, 56, 42]);
-  const size = useSpring(sizeSync, { mass: 0.12, stiffness: 220, damping: 16 });
-
-  const liftSync = useTransform(distance, [-110, 0, 110], [0, 7, 0]);
-  const y = useSpring(liftSync, { mass: 0.12, stiffness: 220, damping: 16 });
-
-  const Icon = item.icon;
-
-  return (
-    <motion.a
-      ref={ref}
-      href={item.href}
-      aria-label={item.label}
-      aria-current={isActive ? "page" : undefined}
-      style={isVisible ? { width: size, height: size, y } : undefined}
-      onClick={(event) => {
-        event.stopPropagation();
-        if (item.href.startsWith("#")) onSelect(item.id, event);
-      }}
-      className={isActive ? `${styles.item} ${styles.isActive}` : styles.item}
-    >
-      <Icon className={styles.icon} strokeWidth={1.85} />
-      {isActive && <span className={styles.dot} aria-hidden="true" />}
-    </motion.a>
-  );
-}
-
-/**
- * Dock navigation (adapted from 21st.dev "@ruixen.ui/components/dock")
- * that hides while scrolling down and reappears when staying on a section.
- */
 export default function Navbar() {
   const dock = React.useRef<HTMLElement>(null);
   const [showDock, setVisible] = React.useState(true);
@@ -112,7 +74,6 @@ export default function Navbar() {
   const isVisible = open || (showDock && !overFilters);
   const [activeId, setActiveId] = React.useState("home");
   const moreActive = moreItems.some(item => item.id === activeId);
-  const mouseX = useMotionValue(Infinity);
 
   React.useEffect(() => {
     if (!open) return;
@@ -173,7 +134,6 @@ export default function Navbar() {
 
     if (latest > previous) {
       setVisible(false);
-      mouseX.set(Infinity);
       clearIdleTimer();
       idleTimerRef.current = setTimeout(() => {
         setVisible(true);
@@ -272,40 +232,32 @@ export default function Navbar() {
         initial={{ y: -40, opacity: 0 }}
         animate={isVisible ? "visible" : "hidden"}
         variants={containerVariants}
-        onMouseMove={(event) => {
-          if (isVisible && !open) mouseX.set(event.pageX);
-        }}
-        onMouseLeave={() => mouseX.set(Infinity)}
+        onPointerMove={isVisible && !open ? magnifyDock : undefined}
         aria-label="Main navigation"
         aria-hidden={!isVisible}
         inert={!isVisible}
         className={isVisible ? styles.bar : `${styles.bar} ${styles.isHidden}`}
       >
         <div className={styles.items}>
-          {primaryItems.map((item) => (
-            <DockItem
-              key={item.id}
-              item={item}
-              mouseX={mouseX}
-              isActive={activeId === item.id}
-              isVisible={isVisible}
-              onSelect={handleSelect}
-            />
+          {primaryItems.map(({ id, label, href, icon: Icon }) => (
+            <a key={id} href={href} className={styles.item}
+              aria-label={label} aria-current={activeId === id ? "location" : undefined}
+              onClick={event => handleSelect(id, event)}>
+              <Icon className={styles.icon} strokeWidth={1.8} aria-hidden />
+            </a>
           ))}
+          <span className={styles.divider} aria-hidden />
           <button
             ref={trigger}
             type="button"
-            className={styles.more}
+            className={styles.item}
+            aria-label="More"
             aria-expanded={open}
             aria-controls="more-sections"
             data-active={moreActive}
-            onClick={() => {
-              mouseX.set(Infinity);
-              setOpen(value => !value);
-            }}
+            onClick={() => setOpen(value => !value)}
           >
-            More <ChevronDown size={15} aria-hidden />
-            {moreActive && <span className={styles.dot} aria-hidden />}
+            {open ? <X className={styles.icon} aria-hidden /> : <Ellipsis className={styles.icon} aria-hidden />}
           </button>
         </div>
         <div id="more-sections" hidden={!open} className={styles.panel}>

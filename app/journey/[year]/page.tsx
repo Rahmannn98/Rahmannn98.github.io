@@ -75,7 +75,7 @@ export default async function YearPage({ params }: Props) {
                   {gallery && <DetailGallery layout="journal" {...gallery} />}
                   {anchor === "academy" && <AcademySeries />}
                   {project && (
-                    <Link className={journal.project} href={`/projects/${project.toLowerCase()}/`}>
+                    <Link data-button="secondary" className={journal.project} href={`/projects/${project.toLowerCase()}/`}>
                       Read the {project} case study →
                     </Link>
                   )}
@@ -84,9 +84,9 @@ export default async function YearPage({ params }: Props) {
             </div>
           </article>
           <nav className={styles.next} aria-label="Explore other chapters">
-            {older && <Link className={styles.nextLink} href={`/journey/${older.slug}/`}>← {older.slug === "leadership" ? older.topic : older.year}</Link>}
-            <HomeSectionLink className={styles.nextLink} section="journey">All chapters</HomeSectionLink>
-            {newer && <Link className={styles.nextLink} href={`/journey/${newer.slug}/`}>{newer.slug === "leadership" ? newer.topic : newer.year} →</Link>}
+            {older && <Link data-button="secondary" className={styles.nextLink} href={`/journey/${older.slug}/`}>← {older.slug === "leadership" ? older.topic : older.year}</Link>}
+            <HomeSectionLink data-button="secondary" className={styles.nextLink} section="journey">All chapters</HomeSectionLink>
+            {newer && <Link data-button="secondary" className={styles.nextLink} href={`/journey/${newer.slug}/`}>{newer.slug === "leadership" ? newer.topic : newer.year} →</Link>}
           </nav>
         </div>
       </div>

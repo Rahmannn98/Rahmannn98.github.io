@@ -98,7 +98,7 @@ export default async function ProjectPage({
                     <figure className={styles.website}>
                       <figcaption>
                         <span>Scroll to explore the design</span>
-                        <a href={website.url} target="_blank" rel="noopener noreferrer">
+                        <a data-button="secondary" href={website.url} target="_blank" rel="noopener noreferrer">
                           Visit {new URL(website.url).hostname} ↗
                         </a>
                       </figcaption>
@@ -129,7 +129,7 @@ export default async function ProjectPage({
                 </Link>
               ))}
             </div>
-            <HomeSectionLink className={styles.nextLink} section="about">About me →</HomeSectionLink>
+            <HomeSectionLink data-button="secondary" className={styles.nextLink} section="about">About me →</HomeSectionLink>
           </nav>
         </div>
       </div>
