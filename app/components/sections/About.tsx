@@ -1,4 +1,3 @@
-import { contactUrl } from "@/app/data/profile";
 import Image from "next/image";
 import ArrowLink from "../ui/ArrowLink";
 import LampTransition from "../animations/LampTransition";
@@ -38,7 +37,7 @@ export default function About() {
               sizes="(max-width: 800px) 280px, 19vw"
             />
             <div className={styles.portraitBlur} aria-hidden="true" />
-            <ArrowLink className={styles.portraitContact} href={contactUrl}>
+            <ArrowLink className={styles.portraitContact} href="#contact">
               Get in Touch
             </ArrowLink>
           </div>

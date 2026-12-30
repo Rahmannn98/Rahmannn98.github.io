@@ -100,13 +100,8 @@
 
 .projectLink {
   --button-size: max(14px, 1.58cqw);
-  --button-weight: 600;
-  --button-align: space-between;
-  --button-padding: .75em .85em;
-  --arrow-size: 1.45em;
-  width: max(160px, 21.3cqw);
   margin-left: auto;
-  box-shadow: inset 0 -6px 20px rgb(255 255 255 / 3%);
+  min-height: 44px;
 }
 
 @media (max-width: 836px) {
@@ -141,8 +136,29 @@
     font-size: 16px;
     line-height: 1.45;
   }
+}
 
-  .projectLink {
-    width: max(160px, 38cqw);
-  }
+.cover {
+  --accent: #88bdff;
+  width: 100%;
+  aspect-ratio: 1188 / 918;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  color: var(--accent);
+  background:
+    linear-gradient(#ffffff09 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) center / 32px 32px,
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%);
+}
+.cover[data-mark="speech"] { --accent: #b9a5ff; }
+.cover svg {
+  width: 38%;
+  height: auto;
+  padding: 8%;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 24%;
+  background: #101214;
+  box-shadow: 0 12px 30px #0005;
+  transform: rotate(-7deg);
 }

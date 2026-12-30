@@ -1,6 +1,5 @@
 "use client";
 
-import { contactUrl } from "@/app/data/profile";
 import * as React from "react";
 import {
   motion,
@@ -12,14 +11,16 @@ import {
   type MotionValue,
   type Variants,
 } from "framer-motion";
-import { Home, User, FolderKanban, ExternalLink } from "lucide-react";
+import { Home, User, Route, FolderKanban, Images, Send } from "lucide-react";
 import styles from "./Navbar.module.css";
 
 const navigationItems = [
   { label: "Home", href: "#home", id: "home", icon: Home },
   { label: "About Me", href: "#about", id: "about", icon: User },
+  { label: "How I Got Here", href: "#journey", id: "journey", icon: Route },
   { label: "Projects", href: "#projects", id: "projects", icon: FolderKanban },
-  { label: "Contact", href: contactUrl, id: "contact", icon: ExternalLink },
+  { label: "Photo Album", href: "#album", id: "album", icon: Images },
+  { label: "Contact", href: "#contact", id: "contact", icon: Send },
 ];
 
 const SHOW_TOP_THRESHOLD = 40;
@@ -96,12 +97,27 @@ function DockItem({ item, mouseX, isActive, isVisible, onSelect }: DockItemProps
  * that hides while scrolling down and reappears when staying on a section.
  */
 export default function Navbar() {
-  const [isVisible, setVisible] = React.useState(true);
+  const dock = React.useRef<HTMLElement>(null);
+  const [showDock, setVisible] = React.useState(true);
+  const [overFilters, setOverFilters] = React.useState(false);
+  const isVisible = showDock && !overFilters;
   const [activeId, setActiveId] = React.useState("home");
   const mouseX = useMotionValue(Infinity);
   const { scrollY } = useScroll();
   const lastScrollY = React.useRef(0);
   const idleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    // Repair previously saved home URLs such as /#projects#journey.
+    const { hash } = window.location;
+    if (hash.indexOf("#", 1) < 0) return;
+    const fragment = hash.slice(hash.lastIndexOf("#"));
+    const item = navigationItems.find(({ href }) => href === fragment);
+    const target = item && document.getElementById(item.id);
+    if (!target) return;
+    window.history.replaceState(null, "", fragment);
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  }, []);
 
   const clearIdleTimer = React.useCallback(() => {
     if (idleTimerRef.current) {
@@ -146,20 +162,40 @@ export default function Navbar() {
 
     if (!elements.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { threshold: [0.2, 0.5, 0.8] }
-    );
+    // Track a narrow band of the viewport even for sections taller than the screen.
+    let observer: IntersectionObserver;
+    let filterObserver: IntersectionObserver | undefined;
+    const filters = document.getElementById("album-filters");
+    const observeSections = () => {
+      observer?.disconnect();
+      filterObserver?.disconnect();
+      // Keep the filter buttons accessible while they pass through the fixed dock.
+      if (filters && dock.current) {
+        const { top, bottom } = dock.current.getBoundingClientRect();
+        filterObserver = new IntersectionObserver(([entry]) => {
+          setOverFilters(entry.isIntersecting);
+        }, { rootMargin: `${8 - top}px 0px ${bottom + 8 - window.innerHeight}px 0px` });
+        filterObserver.observe(filters);
+      }
+      const top = Math.floor(window.innerHeight * 0.4);
+      const bottom = window.innerHeight - top - 2;
+      observer = new IntersectionObserver(() => {
+        const current = elements.find((element) => {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= top + 1 && rect.bottom > top + 1;
+        });
+        if (current) setActiveId(current.id);
+      }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+      elements.forEach((element) => observer.observe(element));
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    return () => {
+      window.removeEventListener("resize", observeSections);
+      observer.disconnect();
+      filterObserver?.disconnect();
+    };
   }, []);
 
   const handleSelect = (
@@ -167,12 +203,13 @@ export default function Navbar() {
     event: React.MouseEvent<HTMLAnchorElement>
   ) => {
     setActiveId(id);
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
     if (id === "home") {
       const homeEl = document.getElementById("home");
       if (homeEl) {
         event.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior });
         window.history.replaceState(null, "", "#home");
       }
       return;
@@ -182,7 +219,7 @@ export default function Navbar() {
       const heroEl = document.getElementById("home");
       if (heroEl) {
         event.preventDefault();
-        window.scrollTo({ top: heroEl.offsetHeight, behavior: "smooth" });
+        window.scrollTo({ top: heroEl.offsetHeight, behavior });
         window.history.replaceState(null, "", "#about");
       }
       return;
@@ -191,13 +228,13 @@ export default function Navbar() {
     const target = document.getElementById(id);
     if (target) {
       event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior, block: "start" });
       window.history.replaceState(null, "", `#${id}`);
     }
   };
 
   return (
-    <header className={styles.dockNav}>
+    <header ref={dock} className={styles.dockNav}>
       <motion.nav
         initial={{ y: -40, opacity: 0 }}
         animate={isVisible ? "visible" : "hidden"}

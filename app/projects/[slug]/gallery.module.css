@@ -26,11 +26,12 @@
 }
 
 .pair button { background: #181818; aspect-ratio: 4 / 3; }
+.pair button:only-child { grid-column: 1 / -1; width: min(100%, 460px); justify-self: center; aspect-ratio: 1; }
 .figure button:focus-visible { outline: 2px solid var(--color-mint); outline-offset: 2px; }
 .figure button:hover { color: var(--color-mint); }
 .figure img { width: 100%; height: 100%; object-fit: contain; }
 .pair img { position: absolute; inset: 0; }
-.figure > div button svg {
+.figure > div > button svg {
   position: absolute;
   right: .6rem;
   bottom: .6rem;
@@ -127,3 +128,211 @@
 .showcase:has(> button:not(.portrait):first-child + .portrait:last-child) {
   grid-template-columns: 5fr 3fr;
 }
+
+.journal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+  margin-bottom: .85rem;
+}
+.journal button { aspect-ratio: 4 / 3; background: #141715; }
+.journal button:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+.journal .portrait:not(:only-child) { aspect-ratio: 4 / 5; }
+.journal img { position: absolute; inset: 0; object-fit: cover; object-position: center 58%; }
+.journal img:is([src$="/stechoq.webp"], [src$="/completion.webp"]) { object-fit: contain; }
+.journal:has(.portrait) button:not(:only-child) { align-self: center; }
+.figure:has(.journal) { margin-bottom: 2rem; }
+.journal img[src$="/foundation.webp"] { object-position: center 35%; }
+.journal img[src$="/campus.webp"] { object-position: center 68%; }
+
+@font-face {
+  font-family: Caveat;
+  src: local("Caveat"), url("https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/files/caveat-latin-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+.album {
+  columns: 4;
+  column-gap: clamp(24px, 2.6vw, 40px);
+  max-width: 1260px;
+  margin: auto;
+  padding-inline: .75rem;
+  isolation: isolate;
+}
+
+.album button, .note {
+  --tilt: -1.45deg;
+  --tape-angle: 3deg;
+  --stack: 2.5deg;
+  break-inside: avoid;
+  vertical-align: top;
+  margin: 1.6rem 0 1.15rem;
+  transform: rotate(var(--tilt));
+}
+
+.album button {
+  display: inline-block;
+  width: 100%;
+  border-radius: 0;
+  overflow: visible;
+  scroll-margin-top: var(--dock-clearance);
+}
+.album button:nth-of-type(4n+1) { --tilt: 1.2deg; --tape-angle: -4deg; --stack: -2.7deg; }
+.album button:nth-of-type(4n+2) { --tilt: -.85deg; --tape-angle: -2deg; }
+.album button:nth-of-type(4n+3) { --tilt: 1.65deg; --tape-angle: -3deg; --stack: -2.2deg; }
+
+.print {
+  --edge: clamp(8px, .8vw, 12px);
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+.print::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #cecac2;
+  transform: translate(3px, 3px) rotate(var(--stack));
+  box-shadow: 0 5px 10px #0008;
+  z-index: -1;
+}
+.print::after, .note::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 35%;
+  width: 30%;
+  height: clamp(22px, 1.9vw, 30px);
+  background: linear-gradient(115deg, #ece6d655, #c5bdac50 65%, #eee9dc66);
+  border: 1px solid #fffae847;
+  box-shadow: inset 0 1px #fff4, 0 2px 4px #0003;
+  transform: rotate(var(--tape-angle));
+  z-index: 1;
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #eeede8;
+  border: var(--edge) solid #eeede8;
+  box-shadow: 0 2px 7px #0006;
+}
+.print svg {
+  position: absolute;
+  top: calc(var(--edge) + 6px);
+  left: calc(var(--edge) + 6px);
+  border-radius: 50%;
+  background: #0009;
+  padding: 5px;
+}
+.stamp {
+  position: absolute;
+  bottom: calc(var(--edge) + 7px);
+  right: calc(var(--edge) + 9px);
+  font: 500 .81rem/1 ui-monospace, monospace;
+  letter-spacing: .075em;
+  color: #ffb47b;
+  text-shadow: 0 1px 3px #150b04, 0 0 6px #321800;
+}
+.legend {
+  display: block;
+  padding: .95rem .5rem 0;
+  color: #b0aeaa;
+  font: 400 clamp(.76rem, .94vw, .88rem)/1.5 ui-monospace, monospace;
+  text-align: center;
+  text-wrap: balance;
+}
+.note {
+  position: relative;
+  display: inline-grid;
+  width: 90%;
+  margin-bottom: 1.9rem;
+  padding: 12% 8%;
+  place-items: center;
+  background: linear-gradient(175deg, #d5cda8, #f9efc9 20%, #eadeaf);
+  box-shadow: 0 6px 14px #0005;
+  color: #34322b;
+  font: 600 clamp(1.5rem, 2vw, 2rem)/1.15 Caveat, "Bradley Hand", "Segoe Print", cursive;
+  text-wrap: balance;
+}
+.note::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #cfc49d 48%, #0e0e0e 50%);
+}
+@media (hover: hover) {
+  .album button:not(:hover, :focus-visible) svg { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .album button { transition: transform .23s ease; }
+  .album button:is(:hover, :focus-visible) {
+    transform: translateY(-7px) rotate(0);
+    z-index: 2;
+  }
+  .slides { scroll-behavior: smooth; }
+}
+@media (max-width: 1024px) {
+  .album { columns: 2; max-width: 790px; }
+  .note { font-size: clamp(1.55rem, 3.5vw, 2.1rem); }
+}
+@media (max-width: 600px) {
+  .album { columns: 1; max-width: 410px; }
+  .note { padding: 2rem 1.5rem; }
+}
+
+.carousel { width: min(100%, 460px, 58svh); margin-inline: auto; }
+.frame { position: relative; }
+.slides {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 1rem;
+  background: #141414;
+}
+.slides button {
+  flex: 0 0 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.slides img { position: absolute; inset: 0; }
+.carousel button:focus-visible { outline-offset: -3px; }
+.frame .prev, .frame .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  background: #101010b8;
+  color: white;
+  border: 1px solid #ffffff36;
+  border-radius: 50%;
+}
+.frame .prev { left: .6rem; }
+.frame .next { right: .6rem; }
+.frame button:disabled { opacity: .35; cursor: default; }
+.count {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  padding: .22rem .65rem;
+  color: white;
+  background: #101010b8;
+  border-radius: 30px;
+  font-size: .78rem;
+  pointer-events: none;
+}
+.dots { display: flex; justify-content: center; padding-top: .25rem; }
+.dots button { cursor: pointer; width: 24px; height: 36px; }
+.dots button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #69706e; }
+.dots button[aria-current]::before { width: 9px; height: 9px; background: var(--color-mint); }

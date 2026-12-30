@@ -4,13 +4,21 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import type { StoryGallery } from "@/app/data/stories";
+import PhotoCarousel from "./PhotoCarousel";
 import ProjectVideo from "./ProjectVideo";
 import styles from "./gallery.module.css";
 
-export default function DetailGallery({ images, caption, layout, videos }: StoryGallery) {
+type GalleryProps = StoryGallery & { note?: string; yearFor?: (src: string) => string };
+
+export default function DetailGallery({ images, caption, layout, videos, note, yearFor }: GalleryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const current = images[index];
+
+  function openImage(i: number) {
+    setIndex(i);
+    dialog.current?.showModal();
+  }
 
   function move(delta: number) {
     setIndex((i) => (i + delta + images.length) % images.length);
@@ -18,30 +26,45 @@ export default function DetailGallery({ images, caption, layout, videos }: Story
 
   return (
     <figure className={styles.figure}>
-      <div className={styles[layout ?? (images.length > 2 ? "cards" : "pair")]}>
-        {videos?.map((video) => <ProjectVideo key={video.src} {...video} />)}
-        {images.map((image, i) => (
-          <button
-            type="button"
-            key={image.src}
-            className={image.height > image.width ? styles.portrait : undefined}
-            aria-label={`Enlarge ${image.alt}`}
-            aria-haspopup="dialog"
-            onClick={() => {
-              setIndex(i);
-              dialog.current?.showModal();
-            }}
-          >
-            <Image {...image} alt={image.alt} />
-            <Maximize2 size={24} aria-hidden="true" />
-          </button>
-        ))}
-      </div>
-      <figcaption>{caption}</figcaption>
+      {layout === "carousel" ? (
+        <PhotoCarousel images={images} caption={caption} onOpen={openImage} />
+      ) : (
+        <div className={styles[layout ?? (images.length > 2 ? "cards" : "pair")]}>
+          {note && <aside className={styles.note}>{note}</aside>}
+          {videos?.map((video) => <ProjectVideo key={video.src} {...video} />)}
+          {images.map((image, i) => (
+            <button
+              type="button"
+              key={image.src}
+              className={image.height > image.width ? styles.portrait : undefined}
+              aria-label={`Enlarge ${image.alt}`}
+              aria-haspopup="dialog"
+              onClick={() => openImage(i)}
+            >
+              {layout === "album" ? (
+                <>
+                  <span className={styles.print}>
+                    <Image src={image.thumbnail ?? image.src} width={image.width} height={image.height} alt={image.alt} />
+                    <span className={styles.stamp}>{yearFor?.(image.src) ?? "—"}</span>
+                    <Maximize2 size={24} aria-hidden="true" />
+                  </span>
+                  <span className={styles.legend}>{image.alt || "Untitled"}</span>
+                </>
+              ) : (
+                <>
+                  <Image src={image.thumbnail ?? image.src} width={image.width} height={image.height} alt={image.alt} />
+                  <Maximize2 size={24} aria-hidden="true" />
+                </>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+      <figcaption className={layout === "album" ? "sr-only" : undefined}>{caption}</figcaption>
       <dialog
         ref={dialog}
         className={styles.viewer}
-        aria-label="Project images"
+        aria-label={caption}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") move(-1);
           if (event.key === "ArrowRight") move(1);
@@ -61,7 +84,7 @@ export default function DetailGallery({ images, caption, layout, videos }: Story
           <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X /></button>
         </div>
         <a href={current.src} target="_blank" rel="noreferrer" aria-label="Open full size image in a new tab">
-          <Image {...current} alt={current.alt} />
+          <Image src={current.src} width={current.width} height={current.height} alt={current.alt} />
         </a>
         <p>{current.alt}</p>
       </dialog>

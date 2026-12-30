@@ -112,3 +112,8 @@
     height: 18px;
   }
 }
+
+@media (max-width: 380px) {
+  .items { gap: 4px; }
+  .item { max-width: calc((100vw - 58px) / 6); max-height: 44px; }
+}

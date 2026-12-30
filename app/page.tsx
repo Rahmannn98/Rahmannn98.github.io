@@ -1,6 +1,9 @@
+import Contact from "./components/sections/Contact";
+import Album from "./components/sections/Album";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
+import Journey from "./components/sections/Journey";
 import Projects from "./components/sections/Projects";
 
 export default function Home() {
@@ -9,7 +12,10 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
+      <Journey />
       <Projects />
+      <Album />
+      <Contact />
     </main>
   );
 }

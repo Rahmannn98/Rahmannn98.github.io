@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" fill="none" stroke="#e4f3ee" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="target">
+      <circle r="10"/><path d="M-20 0H20M0-20V20"/>
+    </g>
+    <path id="star" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15Z"/>
+    <g id="measure" stroke-width="1">
+      <path d="M0 0H210M9-3 0 0 9 3M201-3 210 0 201 3"/>
+      <path d="M0-10V27M210-10V27" stroke-dasharray="3 4"/>
+    </g>
+  </defs>
+  <g transform="translate(86 156) rotate(-12 112 78)">
+    <use href="#measure" transform="translate(7 194) scale(1 -1)"/>
+    <path d="M-29 0H256M-29 156H256M0-50V178M224-50V178M-18-14 248 174M242-14-22 174" stroke-dasharray="4 6" opacity=".55"/>
+    <rect width="224" height="156" rx="9" stroke-width="2"/>
+    <path d="M3 4 101 83Q112 92 123 83L221 4M3 152 87 72M221 152 137 72M4 12 98 89Q112 100 126 89L220 12"/>
+    <path d="M19 133H50M19 140H64M-18 0V156M-21 8-18 0-15 8M-21 148-18 156-15 148"/>
+    <circle cx="112" cy="78" r="29" stroke-dasharray="2 5"/>
+  </g>
+  <path d="M82 186C6 128 114 64 169 104S138 159 156 106 273 25 373 106M315 258Q385 244 432 171" stroke-dasharray="6 7"/>
+  <use href="#target" x="63" y="79"/><use href="#star" x="300" y="54"/><use href="#star" x="72" y="337"/>
+  <g transform="translate(1244 208) rotate(16)">
+    <circle r="110" stroke-width="2"/><circle r="120" stroke-dasharray="2 7"/>
+    <ellipse rx="49" ry="110"/><ellipse rx="88" ry="110"/>
+    <path d="M-110 0H110M0-110V110M-97-52Q0-23 97-52M-97 52Q0 23 97 52M-71-84Q0-58 71-84M-71 84Q0 58 71 84"/>
+    <path d="M0-152V152M-154 0H154" stroke-dasharray="4 5"/>
+    <ellipse rx="157" ry="46" transform="rotate(-48)" stroke-dasharray="7 6"/>
+    <circle cx="91" cy="-76" r="5"/>
+  </g>
+  <g transform="translate(997 145) rotate(-11)" stroke-width="2">
+    <path d="M0 32 133 0 93 91 62 58 38 74 40 44Z"/>
+    <path d="M40 44 133 0 52 51 38 74M52 51 62 58"/>
+    <path d="M-17 36H10M-26 46H25M-8 56H17" stroke-width="1"/>
+  </g>
+  <path d="M979 201C934 239 1018 341 1136 299" stroke-dasharray="5 7"/>
+  <use href="#measure" x="1139" y="59"/>
+  <use href="#target" x="1380" y="320"/><use href="#star" x="1387" y="92"/><use href="#star" x="1087" y="340"/>
+</svg>

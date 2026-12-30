@@ -3,13 +3,16 @@ export type ProjectImage = { src: string; alt: string; width: number; height: nu
 export type Project = {
   slug: string;
   name: string;
-  icon: string;
+  role?: string;
   description: string;
   platform: string;
   tools: readonly { name: string; icon: string }[];
-  cardAlt: string;
+
   gallery: readonly ProjectImage[];
-};
+} & (
+  | { icon: string; cardAlt: string; mark?: never }
+  | { mark: "layout" | "speech"; role: string }
+);
 
 const sketch = { name: "Sketch", icon: "/icons/sketch.png" };
 const swiftui = { name: "SwiftUI", icon: "/icons/swiftui.png" };
@@ -75,6 +78,43 @@ export const projects = [
     gallery: [
       { src: "/images/projects/luma/mockup-1.png", alt: "Luma colour type result on iPhone", width: 510, height: 756 },
       { src: "/images/projects/luma/mockup-2.png", alt: "Luma outfit picks on iPhone", width: 513, height: 783 },
+    ],
+  },
+  {
+    slug: "enigma-bombe",
+    name: "Enigma Bombe",
+    platform: "iOS",
+    role: "Illustrator",
+    icon: "/images/projects/enigma-bombe/drum-1.webp",
+    cardAlt: "The three player interfaces in Enigma Bombe",
+    description: "A cooperative puzzle game for three players, built in two weeks and inspired by Allied codebreakers during World War II.",
+    tools: [],
+    gallery: [
+      { src: "/images/projects/enigma-bombe/card.webp", alt: "The Cryptanalyst’s documents, the Bombe Operator’s drums and the Validator’s keyboard", width: 1188, height: 918 },
+    ],
+  },
+  {
+    slug: "signalcentry",
+    name: "SignalCentry",
+    platform: "iOS",
+    role: "iOS Developer",
+    mark: "layout",
+    description: "An iOS project exploring accessible SwiftUI interfaces, from flexible layouts and larger text to controls that stay in sync.",
+    tools: [swiftui, xcode],
+    gallery: [
+      { src: "/images/projects/signalcentry/notes.webp", alt: "Challenge 3 board narrowing the learning goal to SwiftUI stacks, state and bindings", width: 792, height: 385 },
+    ],
+  },
+  {
+    slug: "prepwithme",
+    name: "PrepWithMe",
+    platform: "iOS",
+    role: "Product Designer",
+    mark: "speech",
+    description: "An iPhone app for practicing short speeches. Pick a topic, set a timer and build an answer using the PREP method.",
+    tools: [],
+    gallery: [
+      { src: "/images/projects/prepwithme/notes.webp", alt: "Three reflection prompts and my sticky notes about asking for help", width: 2000, height: 685 },
     ],
   },
 ] as const satisfies readonly Project[];

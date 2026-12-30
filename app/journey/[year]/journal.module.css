@@ -1,0 +1,30 @@
+.project {
+  display: inline-block;
+  color: var(--color-mint);
+  font-weight: 650;
+  margin-top: 1.25rem;
+}
+.project:hover { text-decoration: underline; text-underline-offset: .25em; }
+.process {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding: clamp(20px, 5vw, 62px);
+  border-radius: 1rem;
+  background:
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(ellipse at center, #18302a, #131414);
+}
+.process li {
+  padding: 1.25rem;
+  border: 1px solid #85f3cb4d;
+  background: #101815da;
+  border-radius: .8rem;
+  font-weight: 650;
+}
+.process span { display: block; margin-bottom: .75rem; color: var(--color-mint); font: .85rem monospace; }
+@media (max-width: 640px) {
+  .process { grid-template-columns: 1fr; gap: .65rem; }
+  .process span { display: inline; margin-right: 1rem; }
+}

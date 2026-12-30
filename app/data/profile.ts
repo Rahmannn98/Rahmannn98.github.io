@@ -1,1 +1,1 @@
-export const contactUrl = "https://www.linkedin.com/in/saifullohrahman/";
+export const linkedinUrl = "https://www.linkedin.com/in/saifullohrahman/";
